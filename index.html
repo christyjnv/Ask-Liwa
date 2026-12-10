@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ask Liwa · Your local guide to Al Dhafra</title>
+<meta name="description" content="Ask Liwa is a free AI guide that connects Liwa visitors to local Al Dhafra businesses, in Arabic and English, and turns unmet visitor needs into local opportunities.">
+<meta name="theme-color" content="#141a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ask Liwa · اسأل ليوا">
+<meta property="og:description" content="Free local guide to Liwa and Al Dhafra: dates, food, fuel, forts and festival events. Ask in Arabic or English.">
+<!-- Optional: after deploying, put your real address below and remove the comment marks so WhatsApp shows a picture (SETUP.md, step 7).
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/ask-liwa/og-image.png">
+-->
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#141a2e; --night-2:#1e2742; --sand:#f4e6cc; --sand-2:#ead3a8; --dune:#d9a066;
+    --sunset:#e2703a; --gold:#f2b84b; --palm:#2f6b4f; --ink:#1c1c1c; --muted:#6b6257; --card:#fffaf1;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--sand);line-height:1.55;-webkit-text-size-adjust:100%}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12}
+  [dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] button,[dir=rtl] input,[dir=rtl] select,[dir=rtl] textarea{font-family:"Noto Kufi Arabic",Inter,system-ui,sans-serif}
+  [dir=rtl] h1,[dir=rtl] h2{line-height:1.35}
+  .ar{font-family:"Noto Kufi Arabic",sans-serif}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  [hidden]{display:none!important}
+  .skip{position:absolute;inset-inline-start:8px;top:-80px;background:var(--gold);color:var(--night);padding:8px 14px;border-radius:10px;z-index:99}
+  .skip:focus{top:8px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:30;background:rgba(20,26,46,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;text-decoration:none;font-size:18px;white-space:nowrap}
+  .logo-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--sunset));display:grid;place-items:center;font-size:17px}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  nav ul{display:flex;gap:20px;list-style:none;align-items:center}
+  nav ul a{color:#d9dcea;text-decoration:none;font-size:14px}
+  nav ul a:hover{color:var(--gold)}
+  .lang-btn{background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .lang-btn:hover{border-color:var(--gold)}
+  .nav-cta{background:var(--gold);color:var(--night)!important;padding:8px 16px;border-radius:999px;font-weight:600;white-space:nowrap}
+  @media(max-width:860px){nav ul li:not(:last-child){display:none}.nav-right{gap:10px}}
+
+  /* HERO */
+  .hero{position:relative;background:linear-gradient(180deg,var(--night) 0%,var(--night-2) 45%,#6a3f4a 75%,var(--sunset) 100%);color:#fff;overflow:hidden;padding:64px 0 0}
+  .stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 30% 8%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 22%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 28%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 45% 35%,#fff5 50%,transparent 51%);pointer-events:none}
+  .moon{position:absolute;top:56px;right:9%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7de,#f2d38a);box-shadow:0 0 60px #f2d38a88}
+  [dir=rtl] .moon{right:auto;left:9%}
+  @media(max-width:600px){.moon{top:12px;right:16px;width:42px;height:42px}[dir=rtl] .moon{left:16px}}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-bottom:140px}
+  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;padding-bottom:120px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff25;padding:6px 14px;border-radius:999px;font-size:13px;color:var(--sand-2);margin-bottom:22px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.02em}
+  [dir=rtl] .hero h1{letter-spacing:0;font-size:clamp(34px,5vw,56px)}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--sunset));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .ar-tag{margin-top:14px;font-size:20px;color:var(--sand-2)}
+  .hero p.lead{margin-top:18px;font-size:18px;color:#e4e6f0;max-width:520px}
+  .hero-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-size:15px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:var(--night)}
+  .btn-ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff33}
+  .btn-dark{background:var(--night);color:#fff}
+  .stat-row{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+  .stat b{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--gold)}
+  .stat span{font-size:13px;color:#c9cbe0}
+  .dunes{position:absolute;bottom:-2px;left:0;width:100%;height:150px}
+
+  /* CHAT */
+  .chat{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:0 30px 60px -20px #0008;overflow:hidden;display:flex;flex-direction:column;height:clamp(460px,74vh,580px);scroll-margin-top:76px}
+  .chat-head{background:var(--night);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+  .chat-head .avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--sunset));display:grid;place-items:center;font-size:20px;flex:none}
+  .chat-head b{display:block;font-size:15px}
+  .chat-head small{color:#9fe3b9;font-size:12px}
+  .mode-badge{margin-inline-start:auto;font-size:11px;background:#ffffff1f;padding:4px 10px;border-radius:999px;color:var(--sand-2);white-space:nowrap}
+  .mode-badge.live{background:#2f6b4f;color:#d9f5e4}
+  .mode-badge.offline{background:#8a5a12;color:#ffe7bf}
+  .msgs{position:relative;flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#fffaf1,#fbf0dc);overscroll-behavior:contain}
+  .msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .msg.bot{background:#fff;border:1px solid #efdfc2;align-self:flex-start;border-end-start-radius:4px}
+  .msg.user{background:var(--night);color:#fff;align-self:flex-end;border-end-end-radius:4px}
+  .msg.note{background:transparent;border:none;font-size:12.5px;color:var(--muted);padding:0 6px}
+  .biz{background:#fff;border:1px solid #efdfc2;border-radius:14px;padding:11px 13px;align-self:flex-start;max-width:92%;width:100%}
+  .biz-top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .biz b{font-size:15px}
+  .badge{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--sand);color:var(--muted);white-space:nowrap}
+  .badge.v-owner_confirmed{background:#dff3e6;color:#1f5a3c}
+  .badge.v-official{background:#e3e8fb;color:#2c3a7a}
+  .badge.v-community{background:#fdeedd;color:#8a4a12}
+  .biz .meta{font-size:12.5px;color:var(--muted);margin:2px 0}
+  .biz .tags{font-size:12.5px;color:var(--palm);font-weight:600;margin:2px 0}
+  .biz .rating{font-size:12.5px;color:#7a5a12;margin:4px 0}
+  .biz .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .biz .acts a,.biz .acts button{font-size:12.5px;text-decoration:none;padding:6px 11px;border-radius:999px;background:var(--sand);font-weight:600;border:none;cursor:pointer;line-height:1.4}
+  .biz .acts a:hover,.biz .acts button:hover{background:var(--gold)}
+  .biz .acts.minor button{background:transparent;border:1px solid #e3cfa9;font-weight:500;color:var(--muted)}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .fb{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);align-self:flex-start;padding:0 4px}
+  .fb button{border:1px solid #e3cfa9;background:#fff;border-radius:999px;padding:2px 10px;cursor:pointer;font-size:13px}
+  .fb button:disabled{opacity:.5;cursor:default}
+  .chips{display:flex;gap:6px;padding:10px 14px 0;background:#fbf0dc;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;font-size:13px;border:1px solid #e3cfa9;background:#fff;border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+  .chips button:hover,.chips button.on{background:var(--gold);border-color:var(--gold)}
+  .chat-input{display:flex;gap:8px;padding:12px 14px 14px;background:#fbf0dc}
+  .chat-input input{flex:1;min-width:0;border:1px solid #e3cfa9;border-radius:999px;padding:12px 16px;font-size:16px;font-family:inherit;outline:none;background:#fff}
+  .chat-input input:focus{border-color:var(--sunset)}
+  .chat-input button{border:none;background:var(--sunset);color:#fff;border-radius:999px;width:48px;font-size:18px;cursor:pointer;flex:none}
+  [dir=rtl] .chat-input button span{display:inline-block;transform:scaleX(-1)}
+  .typing{font-size:13px;color:var(--muted);align-self:flex-start;padding:4px 6px}
+  .typing i{display:inline-block;width:6px;height:6px;margin:0 1px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+  /* SECTIONS */
+  section{padding:80px 0}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sunset)}
+  [dir=rtl] .kicker{letter-spacing:0}
+  .sec-title{font-size:clamp(28px,4vw,44px);margin:10px 0 14px;font-weight:800}
+  .sec-sub{color:var(--muted);max-width:640px;font-size:17px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  @media(max-width:800px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border-radius:var(--radius);padding:26px;border:1px solid #ecdcbd}
+  .step .n{width:40px;height:40px;border-radius:12px;background:var(--night);color:var(--gold);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:18px;margin-bottom:16px}
+  .step h3{font-size:21px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+  .explore{background:var(--night);color:#fff}
+  .explore .sec-sub{color:#b9bdd3}
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  @media(max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}}
+  .cat{background:var(--night-2);border:1px solid #2f3a5e;border-radius:var(--radius);padding:20px 18px;cursor:pointer;transition:.2s;text-align:start;color:#fff}
+  .cat:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .cat .ic{font-size:30px}
+  .cat h3{font-size:17px;margin:10px 0 4px;font-family:inherit;font-weight:600}
+  .cat p{font-size:13px;color:#aab0cc}
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:900px){.board{grid-template-columns:1fr}}
+  .board-card{background:var(--card);border-radius:24px;padding:26px;border:1px solid #ecdcbd;box-shadow:0 20px 40px -25px #0005}
+  .board-card h3{font-size:18px;font-family:inherit;font-weight:600;margin-bottom:4px}
+  .board-card small{color:var(--muted)}
+  .row{margin-top:16px}
+  .row .lbl{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:6px}
+  .bar{height:10px;background:var(--sand);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--sunset))}
+  [dir=rtl] .bar i{background:linear-gradient(270deg,var(--gold),var(--sunset))}
+  .offer{margin-top:6px;font-size:12.5px;border:none;background:none;color:var(--palm);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+  .note{font-size:12px;color:var(--muted);margin-top:16px;font-style:italic}
+  .empty{margin-top:16px;font-size:14px;color:var(--muted)}
+  .impact{background:#fff6e6}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+  @media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}}
+  .kpi{background:#fff;border:1px solid #ecdcbd;border-radius:var(--radius);padding:20px}
+  .kpi b{display:block;font-family:Fraunces,serif;font-size:34px;color:var(--sunset)}
+  .kpi span{font-size:13.5px;color:var(--muted)}
+  .mission{background:linear-gradient(180deg,var(--sand),var(--sand-2))}
+  .mission-quote{font-family:Fraunces,serif;font-size:clamp(22px,3.2vw,34px);font-weight:600;max-width:820px;margin-top:18px}
+  [dir=rtl] .mission-quote{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.7}
+  .values{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+  @media(max-width:900px){.values{grid-template-columns:1fr 1fr}}
+  .value{background:#fffaf1cc;border-radius:var(--radius);padding:20px;border:1px solid #e3cfa9}
+  .value .ic{font-size:26px}
+  .value h3{font-size:16px;font-family:inherit;font-weight:600;margin:8px 0 4px}
+  .value p{font-size:13.5px;color:var(--muted)}
+  .contrib{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  @media(max-width:800px){.contrib{grid-template-columns:1fr}}
+  .contrib button{background:var(--card);border:1px solid #ecdcbd;border-radius:var(--radius);padding:24px;text-align:start;cursor:pointer;transition:.2s}
+  .contrib button:hover{border-color:var(--sunset);transform:translateY(-3px)}
+  .contrib h3{font-size:19px;margin-bottom:6px}
+  .contrib p{color:var(--muted);font-size:14.5px}
+  .biz-cta{background:var(--palm);color:#fff;border-radius:28px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  @media(max-width:600px){.biz-cta{padding:30px 24px}}
+  .biz-cta h2{font-size:clamp(26px,3vw,36px)}
+  .biz-cta p{color:#d4e8dc;margin-top:8px;max-width:520px}
+  .biz-cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+  footer{background:var(--night);color:#aab0cc;padding:40px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer b{color:#fff}
+  footer p{margin-top:6px;max-width:640px}
+
+  /* MODAL */
+  .modal-bg{position:fixed;inset:0;background:#0b0f1db3;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+  .modal-bg.open{display:flex}
+  .modal{background:var(--card);border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px 22px 18px;box-shadow:0 30px 70px -20px #000a}
+  .modal h2{font-size:24px;margin-bottom:4px}
+  .modal .intro{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .tabs{display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap}
+  .tabs button{border:1px solid #e3cfa9;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--night);color:#fff;border-color:var(--night)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
+  .field input,.field select,.field textarea{width:100%;border:1px solid #e3cfa9;border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fff}
+  .field textarea{min-height:84px;resize:vertical}
+  .field .hint{font-size:12px;color:var(--muted);margin-top:3px}
+  .check{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:12px}
+  .check input{width:18px;height:18px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:480px){.two{grid-template-columns:1fr}}
+  .stars-in{display:flex;gap:4px}
+  .stars-in button{font-size:28px;line-height:1;background:none;border:none;cursor:pointer;color:#d8c7a6;padding:2px}
+  .stars-in button.on{color:#e2a52a}
+  .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+  .form-msg{font-size:14px;margin:6px 0 10px;min-height:1em}
+  .form-msg.err{color:#a3261b}
+  .form-msg.ok{color:var(--palm);font-weight:600}
+  .modal-acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .debug{position:fixed;inset-inline-start:10px;bottom:10px;z-index:70;background:#111;color:#d6ffd6;font:12px/1.45 ui-monospace,Menlo,monospace;padding:10px 12px;border-radius:10px;max-width:min(520px,94vw);white-space:pre-wrap;box-shadow:0 10px 30px #0008}
+  .debug button{margin-top:6px;font:inherit;background:#2b2b2b;color:#fff;border:1px solid #555;border-radius:6px;padding:3px 8px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip" href="#ask" data-i18n="nav.skip">Skip to the chat</a>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="logo-mark" aria-hidden="true">🐪</span> <span data-i18n="brand">Ask Liwa</span></a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+        <li><a href="#explore" data-i18n="nav.explore">Explore</a></li>
+        <li><a href="#board" data-i18n="nav.board">Opportunity Board</a></li>
+        <li><a href="#contribute" data-i18n="nav.add">Add info</a></li>
+        <li><a href="#ask" class="nav-cta" data-i18n="nav.ask">Ask now</a></li>
+      </ul>
+      <button type="button" class="lang-btn" id="langBtn" lang="ar">عربي</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Liwa International Festival · 11 Dec – 2 Jan</span></span>
+      <h1><span data-i18n="hero.t1">Ask anything.</span><br><span data-i18n="hero.t2a">Find </span><em data-i18n="hero.t2b">local</em><span data-i18n="hero.t2c">.</span></h1>
+      <p class="ar-tag ar" dir="rtl" lang="ar">اسأل ليوا… ودلّك على أهل الظفرة</p>
+      <p class="lead" data-i18n="hero.lead">Your free guide to Al Dhafra's farms, cafés, shops and hidden gems. Every question you ask helps local people build what visitors need.</p>
+      <div class="hero-btns">
+        <a href="#ask" class="btn btn-gold" data-i18n="hero.start">💬 Start asking</a>
+        <button type="button" class="btn btn-ghost" data-open="new_place" data-owner="1" data-i18n="hero.list">🏪 List your business</button>
+        <button type="button" class="btn btn-ghost" id="shareBtn" data-i18n="hero.share">📤 Share</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b><bdi>700K+</bdi></b><span data-i18n="stat.vl">festival visitors last year</span></div>
+        <div class="stat"><b data-i18n="stat.f">Free</b><span data-i18n="stat.fl">no app, no sign-up</span></div>
+        <div class="stat"><b>عربي · EN</b><span data-i18n="stat.ll">ask in Arabic or English</span></div>
+      </div>
+    </div>
+
+    <div class="chat" id="ask">
+      <div class="chat-head">
+        <div class="avatar" aria-hidden="true">🐪</div>
+        <div><b data-i18n="brand">Ask Liwa</b><small data-i18n="chat.status">● Online · local answers only</small></div>
+        <span class="mode-badge" id="modeBadge">Demo</span>
+      </div>
+      <div class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div class="chips" id="chips"></div>
+      <div class="chat-input">
+        <label for="q" class="sr" data-i18n="chat.inputLabel">Your question</label>
+        <input id="q" maxlength="500" placeholder="Ask in English or عربي…" autocomplete="off" dir="auto" enterkeyhint="send">
+        <button type="button" id="send" aria-label="Send"><span aria-hidden="true">➤</span></button>
+      </div>
+    </div>
+  </div>
+  <svg class="dunes" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 C 240 20 420 140 720 70 S 1200 30 1440 80 L1440 150 L0 150 Z" fill="#d9a066"/>
+    <path d="M0 120 C 300 70 520 150 860 105 S 1260 90 1440 115 L1440 150 L0 150 Z" fill="#f4e6cc"/>
+  </svg>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <span class="kicker" data-i18n="how.k">How it works</span>
+    <h2 class="sec-title" data-i18n="how.t">Three taps to local.</h2>
+    <p class="sec-sub" data-i18n="how.s">No downloads. No accounts. Just ask, like you'd ask a friend from Liwa.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3 data-i18n="how.1t">Ask</h3><p data-i18n="how.1p"></p></div>
+      <div class="step"><div class="n">2</div><h3 data-i18n="how.2t">Find</h3><p data-i18n="how.2p"></p></div>
+      <div class="step"><div class="n">3</div><h3 data-i18n="how.3t">Go</h3><p data-i18n="how.3p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explore" id="explore">
+  <div class="wrap">
+    <span class="kicker" data-i18n="ex.k">Explore Al Dhafra</span>
+    <h2 class="sec-title" data-i18n="ex.t">More than the dune.</h2>
+    <p class="sec-sub" data-i18n="ex.s"></p>
+    <div class="cats">
+      <button type="button" class="cat" data-q="q.dates"><div class="ic">🌴</div><h3 data-i18n="cat.dates"></h3><p data-i18n="cat.datesP"></p></button>
+      <button type="button" class="cat" data-q="q.food"><div class="ic">☕</div><h3 data-i18n="cat.food"></h3><p data-i18n="cat.foodP"></p></button>
+      <button type="button" class="cat" data-q="q.camping"><div class="ic">⛺</div><h3 data-i18n="cat.camping"></h3><p data-i18n="cat.campingP"></p></button>
+      <button type="button" class="cat" data-q="q.fuel"><div class="ic">⛽</div><h3 data-i18n="cat.fuel"></h3><p data-i18n="cat.fuelP"></p></button>
+      <button type="button" class="cat" data-q="q.heritage"><div class="ic">🏰</div><h3 data-i18n="cat.heritage"></h3><p data-i18n="cat.heritageP"></p></button>
+      <button type="button" class="cat" data-q="q.events"><div class="ic">🎉</div><h3 data-i18n="cat.events"></h3><p data-i18n="cat.eventsP"></p></button>
+      <button type="button" class="cat" data-q="q.stay"><div class="ic">🏨</div><h3 data-i18n="cat.stay"></h3><p data-i18n="cat.stayP"></p></button>
+      <button type="button" class="cat" data-q="q.health"><div class="ic">🚑</div><h3 data-i18n="cat.health"></h3><p data-i18n="cat.healthP"></p></button>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap board">
+    <div>
+      <span class="kicker" data-i18n="board.k">The Opportunity Board</span>
+      <h2 class="sec-title" data-i18n="board.t">Every unanswered question is a business waiting to happen.</h2>
+      <p class="sec-sub" data-i18n="board.s"></p>
+    </div>
+    <div class="board-card">
+      <h3 data-i18n="board.card">🔥 What visitors wanted but couldn't find</h3>
+      <small data-i18n="board.live">Updated live during the festival</small>
+      <div id="boardRows"></div>
+      <p class="note" id="boardNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="impact" id="impact">
+  <div class="wrap">
+    <span class="kicker" data-i18n="impact.k">Live pilot</span>
+    <h2 class="sec-title" data-i18n="impact.t">Proof, not promises.</h2>
+    <p class="sec-sub" id="impactSub"></p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="wrap">
+    <span class="kicker" data-i18n="mission.k">Our mission</span>
+    <p class="mission-quote" data-i18n="mission.q"></p>
+    <div class="values">
+      <div class="value"><div class="ic">🏡</div><h3 data-i18n="val.1t"></h3><p data-i18n="val.1p"></p></div>
+      <div class="value"><div class="ic">✅</div><h3 data-i18n="val.2t"></h3><p data-i18n="val.2p"></p></div>
+      <div class="value"><div class="ic">🌍</div><h3 data-i18n="val.3t"></h3><p data-i18n="val.3p"></p></div>
+      <div class="value"><div class="ic">🔒</div><h3 data-i18n="val.4t"></h3><p data-i18n="val.4p"></p></div>
+      <div class="value"><div class="ic">🤝</div><h3 data-i18n="val.5t"></h3><p data-i18n="val.5p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contribute">
+  <div class="wrap">
+    <span class="kicker" data-i18n="add.k">Help Ask Liwa</span>
+    <h2 class="sec-title" data-i18n="add.t">Know something we don't?</h2>
+    <p class="sec-sub" data-i18n="add.s"></p>
+    <div class="contrib">
+      <button type="button" data-open="new_place"><h3 data-i18n="add.newT"></h3><p data-i18n="add.newP"></p></button>
+      <button type="button" data-open="correction"><h3 data-i18n="add.fixT"></h3><p data-i18n="add.fixP"></p></button>
+      <button type="button" data-open="review"><h3 data-i18n="add.revT"></h3><p data-i18n="add.revP"></p></button>
+    </div>
+  </div>
+</section>
+
+<section id="business" style="padding-top:0">
+  <div class="wrap">
+    <div class="biz-cta">
+      <div>
+        <h2 data-i18n="biz.t">Own a business in Al Dhafra?</h2>
+        <p data-i18n="biz.p"></p>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn btn-gold" data-open="new_place" data-owner="1" data-i18n="biz.btn">📲 List my business</button>
+        <a class="btn btn-ghost" id="waBtn" target="_blank" rel="noopener" hidden data-i18n="biz.wa">💬 Or WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b data-i18n="brand">Ask Liwa</b> · <span data-i18n="foot.1">Built for the Tatweer Hackathon Edition 2, Track 2: Community.</span>
+      <p data-i18n="foot.2"></p>
+      <p data-i18n="foot.privacy"></p>
+    </div>
+    <div>
+      <span data-i18n="foot.src">Visitor figure:</span> <a href="https://tradearabia.com/News/488185" target="_blank" rel="noopener">TradeArabia</a>
+      <p><button type="button" class="lang-btn" data-open="correction" data-i18n="foot.report">Report a problem</button></p>
+      <p style="opacity:.6">v<span id="ver"></span></p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h2 id="mTitle"></h2>
+    <p class="intro" data-i18n="m.intro"></p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-kind="new_place" data-i18n="m.tabNew"></button>
+      <button type="button" role="tab" data-kind="correction" data-i18n="m.tabFix"></button>
+      <button type="button" role="tab" data-kind="review" data-i18n="m.tabRev"></button>
+    </div>
+    <form id="mForm" novalidate>
+      <input class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div data-for="correction review">
+        <div class="field"><label for="fPlace" data-i18n="m.place"></label><select id="fPlace"></select></div>
+      </div>
+      <div data-for="new_place">
+        <div class="field"><label for="fName" data-i18n="m.name"></label><input id="fName" maxlength="120" autocomplete="organization"></div>
+        <div class="two">
+          <div class="field"><label for="fType" data-i18n="m.type"></label><select id="fType"></select></div>
+          <div class="field"><label for="fArea" data-i18n="m.area"></label><select id="fArea"></select></div>
+        </div>
+      </div>
+      <div data-for="new_place correction">
+        <div class="field"><label for="fDesc" id="fDescLabel"></label><textarea id="fDesc" maxlength="600"></textarea></div>
+        <div class="two">
+          <div class="field"><label for="fPhone" id="fPhoneLabel"></label><input id="fPhone" type="tel" maxlength="30" dir="ltr" inputmode="tel"></div>
+          <div class="field"><label for="fWa" data-i18n="m.wa"></label><input id="fWa" type="tel" maxlength="30" dir="ltr" inputmode="tel"></div>
+        </div>
+        <div class="field"><label for="fMaps" data-i18n="m.maps"></label><input id="fMaps" type="url" maxlength="500" dir="ltr"><div class="hint" data-i18n="m.mapsHint"></div></div>
+        <div class="field"><label for="fHours" data-i18n="m.hours"></label><input id="fHours" maxlength="80"></div>
+      </div>
+      <div data-for="correction">
+        <label class="check"><input type="checkbox" id="fClosed"> <span data-i18n="m.closed"></span></label>
+      </div>
+      <div data-for="new_place">
+        <label class="check"><input type="checkbox" id="fOwner"> <span data-i18n="m.owner"></span></label>
+      </div>
+      <div data-for="review">
+        <div class="field"><span class="label" style="display:block;font-size:13.5px;font-weight:600;margin-bottom:4px" data-i18n="m.rating"></span><div class="stars-in" id="fStars"></div></div>
+        <div class="field"><label for="fReview" data-i18n="m.review"></label><textarea id="fReview" maxlength="400"></textarea></div>
+      </div>
+      <div class="field"><label for="fContact" data-i18n="m.contact"></label><input id="fContact" maxlength="120"><div class="hint" data-i18n="m.contactHint"></div></div>
+      <p class="form-msg" id="fMsg" role="status"></p>
+      <div class="modal-acts">
+        <button type="button" class="btn btn-ghost" style="color:var(--ink);border-color:#d9c8a6" id="mCancel" data-i18n="m.cancel"></button>
+        <button type="submit" class="btn btn-dark" id="mSend" data-i18n="m.send"></button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+"use strict";
+
+/* =========================================================
+   CONFIG: the only lines you need to edit.
+   1. API_URL: your Google Apps Script web app URL (it ends with /exec).
+      While it's empty, the site runs in DEMO mode: keyword search over the
+      built-in directory, nothing is sent anywhere.
+   2. WHATSAPP_NUMBER (optional): your team's WhatsApp for businesses,
+      digits only with country code, e.g. "971501234567". Empty = button hidden.
+   ========================================================= */
+var API_URL = "";
+var WHATSAPP_NUMBER = "";
+
+/* <SHARED> =====================================================================
+   Ask Liwa shared logic: search, Arabic/English normalisation, phone numbers,
+   map links and the no-AI fallback replies.
+   The SAME code runs in the website (index.html) and the backend (Code.gs).
+   Edit src/shared.js, then run `node tools/build.js` to copy it into both.
+   ============================================================================ */
+var AL_VERSION = "1.0.0";
+
+/* Town centres used for rough distances (source: Wikipedia coordinates). */
+var AL_AREAS = [
+  ["tal moreeb", 22.979667, 53.786222],
+  ["moreeb", 22.979667, 53.786222],
+  ["mezairaa", 23.13231, 53.79662],
+  ["madinat zayed", 23.65222, 53.65361],
+  ["zayed city", 23.65222, 53.65361]
+];
+
+var AL_STOP_LIST = ("where what which who whats find finding some the and for near nearby around close closest nearest " +
+  "can could get buy want need looking look place places good best nice any there here with from you your how does " +
+  "have has are is was were be open now please pls plz me my our we i a an of to in on at it its this that these those " +
+  "do go going recommend suggest tell show give know anything something somewhere also too very really let lets will " +
+  "would should shop about thing things one ones much many more most some just still get got am im wanna gonna " +
+  "وين اين ابغى ابي نبي نبغى ابغي في من عن على الى مع هل شو ايش وش اللي الي هذا هذي هذه ممكن لو عندكم عندك فيه " +
+  "قريب قريبه حول اقرب لي لنا انا احنا يا و او ثم كيف متى كم مكان اماكن محل احسن افضل زين حلو ابا ودي بغيت اريد " +
+  "اشتري نشتري يبيع يبيعون بيع شراء الحين " +
+  "cheap cheapest expensive big small quick fast late early real famous popular top great delicious tasty clean " +
+  "available affordable today tonight tomorrow morning evening afternoon make making bring take use using " +
+  "help find phone number numbers contact call price prices cost location address directions hours timing timings ok okay " +
+  "رخيص غالي كبير صغير سريع زين لذيذ جديد اليوم الليله باجر بكره الصبح العصر المسا " +
+  "رقم تلفون هاتف عنوان موقع سعر اسعار دوام مساعده ساعدني").split(" ");
+var AL_TYPE_WORDS = {
+  "stay": "hotel resort فندق منتجع اقامه سكن مبيت",
+  "food": "food restaurant cafe eat اكل مطعم مقهى كافيه وجبه",
+  "dates": "dates farm تمر تمور رطب مزرعه",
+  "groceries": "grocery supermarket بقاله سوبرماركت",
+  "fuel": "fuel petrol station وقود بنزين محطه",
+  "health": "hospital doctor emergency مستشفى طبيب طوارئ",
+  "heritage": "fort heritage حصن حصون تراث معالم",
+  "festival": "festival event مهرجان فعاليات",
+  "experiences": "tour experience جوله تجربه",
+  "camping": "camping تخييم مخيم",
+  "crafts": "crafts gifts حرف هدايا"
+};
+var AL_LOC_EN = { "مزيرعه": "mezairaa", "المزيرعه": "mezairaa", "مرعب": "moreeb", "زايد": "zayed", "حميم": "hameem", "ليوا": "liwa" };
+var AL_LOC_LIST = ("liwa dhafra aldhafra moreeb tal mezairaa mezaira muzayri mzeerah madinat zayed hameem hamim arada " +
+  "ghayathi ruwais abu dhabi uae emirates oasis city " +
+  "ليوا الظفره ظفره مرعب تل المزيرعه مزيرعه مدينه زايد حميم غياثي الرويس رويس ابوظبي الامارات واحه").split(" ");
+var AL_SYNONYMS = {
+  hungry: "food", eat: "food", eating: "food", starving: "food", restaurant: "food", restaurants: "food",
+  petrol: "fuel", gasoline: "fuel", diesel: "fuel", benzine: "fuel", benzene: "fuel",
+  doctor: "hospital", clinic: "hospital", sick: "hospital", injured: "hospital",
+  sleep: "hotel", stay: "hotel", motel: "hotel", camp: "camping", campsite: "camping",
+  "جوعان": "اكل", "جوعانين": "اكل", "ناكل": "اكل", "ناكله": "اكل", "مطاعم": "مطعم",
+  "بترول": "وقود", "دكتور": "مستشفى", "ننام": "فندق", "نبات": "مبيت"
+};
+var AL_BLOCKED = ("sex porn nude drugs drug weed hashish cocaine alcohol beer wine liquor vodka whisky gun guns weapon " +
+  "weapons kill fuck shit bitch escort casino gamble gambling " +
+  "سكس اباحي مخدرات حشيش خمر خمور بيره سلاح اسلحه قتل كحول قمار").split(" ");
+
+var AL_INTENT_WORDS = {
+  emergency: ["emergency", "ambulance", "accident", "injured", "injury", "bleeding", "unconscious", "heart attack",
+    "on fire", "caught fire", "fire brigade", "civil defence", "police", "sos", "lost", "stuck", "danger", "crash",
+    "drowning", "snake bite", "scorpion",
+    "طوارئ", "اسعاف", "حادث", "مصاب", "اصابه", "نزيف", "حريق", "شرطه", "ضايع", "ضايعين", "عالق", "عالقين",
+    "غرزنا", "غارز", "خطر", "نجده"],
+  greeting: ["hi", "hello", "hey", "hiya", "salam", "salaam", "marhaba", "assalamualaikum", "good morning",
+    "good evening", "مرحبا", "هلا", "السلام عليكم", "السلام", "اهلا", "صباح الخير", "مساء الخير", "هاي"],
+  thanks: ["thanks", "thank you", "thx", "shukran", "cheers", "شكرا", "مشكور", "تسلم", "يعطيك العافيه",
+    "ok", "okay", "cool", "great", "perfect", "awesome", "تمام", "اوكي", "طيب", "ممتاز", "حلو"],
+  events: ["event", "events", "whats on", "what is on", "schedule", "program", "programme", "show", "shows",
+    "race", "races", "happening", "activities", "fireworks", "concert",
+    "فعاليات", "فعاليه", "برنامج", "جدول", "عروض", "عرض", "سباق", "سباقات", "نشاطات", "حفل"],
+  when: ["today", "tonight", "tomorrow", "this week", "weekend", "اليوم", "الليله", "باجر", "بكره", "الويكند"]
+};
+
+var AL_TEXT = {
+  en: {
+    found: "Here are local places that match. Tap Call or WhatsApp to check they're open:",
+    foundPlain: "Here's what I found:",
+    notFound: "I don't have a local listing for that yet. I've noted it on the Opportunity Board so local people know visitors need it. Try another word, like \"dates\", \"breakfast\" or \"fuel\".",
+    emergency: "If anyone is in danger, call 999 (police) or 998 (ambulance) right now.",
+    greeting: "Marhaba! 👋 Ask me about dates, food, fuel, places to stay, forts or what's on at the festival.",
+    thanks: "You're welcome! Enjoy Liwa 🌴",
+    events: "Coming up at the festival:",
+    nearest: "Here are the closest places I know:",
+    partial: "I couldn't find a local listing for \"{x}\" yet, so I've noted it on the Opportunity Board. Here's what I do have:",
+    today: "Today", until: "until",
+    offline: "I can't reach the server right now, so here are matches from my saved directory:",
+    demo: "(Demo mode: answers come from a simple keyword search, not the AI.)",
+    limit: "You're asking very fast! Give me a minute and try again 🙏",
+    timeout: "That took too long. Please try again.",
+    error: "Sorry, something went wrong. Please try again in a moment."
+  },
+  ar: {
+    found: "هذي أماكن محلية تناسب طلبك. اضغط اتصال أو واتساب عشان تتأكد إنهم فاتحين:",
+    foundPlain: "هذا اللي لقيته:",
+    notFound: "ما عندي مكان محلي لهذا الطلب للحين. سجلته في لوحة الفرص عشان يعرف أهل المنطقة إن الزوار يحتاجونه. جرّب كلمة ثانية مثل \"تمر\" أو \"فطور\" أو \"بنزين\".",
+    emergency: "إذا فيه أحد في خطر، اتصل فوراً على 999 (الشرطة) أو 998 (الإسعاف).",
+    greeting: "هلا والله! 👋 اسألني عن التمور، الأكل، البنزين، الإقامة، الحصون أو فعاليات المهرجان.",
+    thanks: "العفو! استمتع بليوا 🌴",
+    events: "الفعاليات الجاية في المهرجان:",
+    nearest: "هذي أقرب الأماكن اللي أعرفها:",
+    partial: "ما لقيت مكان محلي لـ \"{x}\" للحين، وسجلته في لوحة الفرص. هذا اللي عندي:",
+    today: "اليوم", until: "إلى",
+    offline: "ما قدرت أوصل للخادم الحين، هذي نتائج من الدليل المحفوظ:",
+    demo: "(وضع تجريبي: الإجابات من بحث بسيط بالكلمات، مو من الذكاء الاصطناعي.)",
+    limit: "شوي شوي 🙏 انتظر دقيقة وجرب مرة ثانية.",
+    timeout: "تأخر الرد. جرّب مرة ثانية.",
+    error: "عذراً، صار خطأ. جرّب مرة ثانية بعد شوي."
+  }
+};
+
+var AL_MONTHS = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+};
+var AL_DAYS = {
+  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  ar: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"]
+};
+
+/* ---------- text normalisation ---------- */
+function alDigits_(s) {
+  return String(s == null ? "" : s)
+    .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+}
+function alNorm_(s) {
+  s = alDigits_(s).toLowerCase();
+  s = s.replace(/[ً-ٰٟـ]/g, "");          // harakat + tatweel
+  s = s.replace(/[آأإٱ]/g, "ا");     // آ أ إ ٱ -> ا
+  s = s.replace(/ة/g, "ه").replace(/ى/g, "ي")
+       .replace(/ؤ/g, "و").replace(/ئ/g, "ي");
+  s = s.replace(/[è-ë]/g, "e").replace(/[à-å]/g, "a");
+  s = s.replace(/['’‘`]/g, "");                     // mezaira'a -> mezairaa
+  s = s.replace(/[،؛؟٪-٭۔]/g, " "); // Arabic punctuation
+  s = s.replace(/[^a-z0-9À-ɏ؀-ۿݐ-ݿऀ-ॿ]+/g, " ");
+  return s.replace(/^\s+|\s+$/g, "");
+}
+function alSet_(list) {
+  var o = {};
+  for (var i = 0; i < list.length; i++) { var k = alNorm_(list[i]); if (k) o[k] = 1; }
+  return o;
+}
+var AL_STOP = alSet_(AL_STOP_LIST);
+var AL_LOC = alSet_(AL_LOC_LIST);
+var AL_BLOCK = alSet_(AL_BLOCKED);
+
+function alIsArabic_(s) {
+  var t = String(s || "");
+  var ar = (t.match(/[؀-ۿ]/g) || []).length;
+  var lat = (t.match(/[A-Za-z]/g) || []).length;
+  return ar > 0 && ar >= lat;
+}
+function alLangOf_(q, uiLang) {
+  if (alIsArabic_(q)) return "ar";
+  if (/[A-Za-z]/.test(String(q || ""))) return "en";
+  return uiLang === "ar" ? "ar" : "en";
+}
+
+/* Light stemming so "dates" finds "date" and "التمر" finds "تمر". */
+function alStems_(w) {
+  var out = [w];
+  if (/[؀-ۿ]/.test(w)) {
+    var pre = ["وال", "بال", "كال", "فال", "لل", "ال"];
+    for (var i = 0; i < pre.length; i++) {
+      if (w.indexOf(pre[i]) === 0 && w.length - pre[i].length >= 2) { out.push(w.slice(pre[i].length)); break; }
+    }
+    if ("وبلفك".indexOf(w.charAt(0)) >= 0 && w.length - 1 >= 3 && out.length === 1) out.push(w.slice(1));
+  } else if (/^[a-z]+$/.test(w)) {
+    if (w.length > 4 && /ies$/.test(w)) out.push(w.slice(0, -3) + "y");
+    else if (w.length > 4 && /(ches|shes|xes|sses|zes)$/.test(w)) out.push(w.slice(0, -2));
+    else if (w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w)) out.push(w.slice(0, -1));
+  }
+  return out;
+}
+function alShare_(a, b) {
+  for (var i = 0; i < a.length; i++) for (var j = 0; j < b.length; j++) if (a[i] === b[j]) return true;
+  return false;
+}
+/* true when the edit distance between a and b is at most 1 */
+function alNear1_(a, b) {
+  if (a === b) return true;
+  var la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  var i = 0, j = 0, edits = 0;
+  while (i < la && j < lb) {
+    if (a.charAt(i) === b.charAt(j)) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
+  }
+  return edits + (la - i) + (lb - j) <= 1;
+}
+
+function alQueryTokens_(q) {
+  var norm = alNorm_(q);
+  var raw = norm ? norm.split(" ") : [];
+  var toks = [];
+  for (var i = 0; i < raw.length; i++) {
+    var t = raw[i];
+    var syn = AL_SYNONYMS[t];
+    var stems = alStems_(t);
+    if (syn) stems = stems.concat(alStems_(syn));
+    var isStop = !!AL_STOP[t], isLoc = !!AL_LOC[t];
+    if (!isStop && !isLoc && /[؀-ۿ]/.test(t)) {
+      for (var s = 1; s < stems.length; s++) { if (AL_LOC[stems[s]]) isLoc = true; if (AL_STOP[stems[s]]) isStop = true; }
+    }
+    toks.push({ t: t, stems: stems, stop: isStop, loc: isLoc, content: !isStop && !isLoc && t.length >= 3 });
+  }
+  return { norm: norm, toks: toks };
+}
+function alContentTokens_(q) {
+  var out = [], tk = alQueryTokens_(q).toks;
+  for (var i = 0; i < tk.length; i++) if (tk[i].content) out.push(tk[i].t);
+  return out;
+}
+function alSplitPhrases_(kw) {
+  var parts = String(kw || "").split(/[,،;|\n]/), out = [];
+  for (var i = 0; i < parts.length; i++) { var p = alNorm_(parts[i]); if (p.length > 1) out.push(p); }
+  return out;
+}
+function alCleanName_(s) { return String(s || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(); }
+
+function alTypeStems_(type) {
+  var t = alNorm_(type), words = t ? t.split(" ") : [];
+  for (var k in AL_TYPE_WORDS) if (t.indexOf(k) >= 0) words = words.concat(alNorm_(AL_TYPE_WORDS[k]).split(" "));
+  var st = {};
+  for (var i = 0; i < words.length; i++) { var x = alStems_(words[i]); for (var j = 0; j < x.length; j++) st[x[j]] = 1; }
+  return st;
+}
+function alIndexOf_(b) {
+  var phrases = alUniq_(alSplitPhrases_(b.keywords));
+  var names = [alNorm_(alCleanName_(b.name)), alNorm_(b.name_ar)];
+  var text = alNorm_([b.name, b.name_ar, b.type, b.description, b.keywords].join(" "));
+  var stems = {}, tokens = [], seen = {};
+  var words = text ? text.split(" ") : [];
+  for (var i = 0; i < words.length; i++) {
+    var st = alStems_(words[i]);
+    for (var j = 0; j < st.length; j++) stems[st[j]] = 1;
+    if (!seen[words[i]]) { seen[words[i]] = 1; tokens.push(words[i]); }
+  }
+  var ph = [];
+  for (var p = 0; p < phrases.length; p++) {
+    var pw = phrases[p].split(" "), toks = [], allLoc = true;
+    for (var k = 0; k < pw.length; k++) {
+      toks.push(alStems_(pw[k]));
+      if (!AL_LOC[pw[k]] && !AL_STOP[pw[k]]) allLoc = false;
+    }
+    ph.push({ toks: toks, n: pw.length, allLoc: allLoc, single: pw.length === 1 ? pw[0] : "" });
+  }
+  var nm = [];
+  for (var n = 0; n < names.length; n++) {
+    if (!names[n]) continue;
+    var nw = names[n].split(" ");
+    if (nw.length < 2) continue;
+    var nt = [];
+    for (var m = 0; m < nw.length; m++) nt.push(alStems_(nw[m]));
+    nm.push(nt);
+  }
+  return { stems: stems, tokens: tokens, phrases: ph, names: nm, area: alNorm_(b.area), typeStems: alTypeStems_(b.type) };
+}
+function alSeqIn_(seq, qt) {
+  for (var i = 0; i + seq.length <= qt.length; i++) {
+    var ok = true;
+    for (var j = 0; j < seq.length; j++) { if (!alShare_(seq[j], qt[i + j].stems)) { ok = false; break; } }
+    if (ok) return true;
+  }
+  return false;
+}
+
+/* Returns {hits:[{b, score, km}] best first, missing:[words nobody offers]}.
+   opts: {limit, loc:{lat,lng}} */
+function alSearchFull_(q, list, opts) {
+  opts = opts || {};
+  var limit = opts.limit || 4, loc = opts.loc || null;
+  var Q = alQueryTokens_(q), qt = Q.toks;
+  var content = [], locToks = [], found = {};
+  for (var i = 0; i < qt.length; i++) {
+    if (qt[i].content) content.push(qt[i]);
+    if (qt[i].loc) { locToks.push(qt[i].t); if (AL_LOC_EN[qt[i].t]) locToks.push(AL_LOC_EN[qt[i].t]); }
+  }
+  var locOnly = content.length === 0;
+  var scored = [];
+  for (var bI = 0; bI < (list || []).length; bI++) {
+    var b = list[bI];
+    if (!b || !b.name) continue;
+    var ix = alIndexOf_(b), score = 0, mine = {}, typeHit = false;
+    var credited = {};
+    for (var p = 0; p < ix.phrases.length; p++) {
+      var ph = ix.phrases[p];
+      if (ph.allLoc && !locOnly) continue;
+      if (ph.n === 1) {
+        if (AL_STOP[ph.single]) continue;
+        for (var qi = 0; qi < qt.length; qi++) {
+          if (!credited[qi] && alShare_(ph.toks[0], qt[qi].stems)) { credited[qi] = 1; score += 3; break; }
+        }
+      } else if (alSeqIn_(ph.toks, qt)) score += 4;
+    }
+    for (var n = 0; n < ix.names.length; n++) if (alSeqIn_(ix.names[n], qt)) score += 8;
+    for (var c = 0; c < content.length; c++) {
+      var tok = content[c], hit = false;
+      for (var s = 0; s < tok.stems.length; s++) if (ix.stems[tok.stems[s]]) { hit = true; break; }
+      for (var ts = 0; ts < tok.stems.length && !typeHit; ts++) if (ix.typeStems[tok.stems[ts]]) typeHit = true;
+      if (hit) { score += 1; mine[tok.t] = 1; continue; }
+      if (tok.t.length >= 5) {
+        var fuzzy = 0;
+        for (var f = 0; f < ix.phrases.length && !fuzzy; f++) {
+          var single = ix.phrases[f].single;
+          if (single && single.length >= 5 && alNear1_(tok.t, single)) fuzzy = 2;
+        }
+        for (var g = 0; g < ix.tokens.length && !fuzzy; g++) {
+          if (ix.tokens[g].length >= 5 && alNear1_(tok.t, ix.tokens[g])) fuzzy = 0.5;
+        }
+        if (fuzzy) mine[tok.t] = 1;
+        score += fuzzy;
+      }
+    }
+    if (score > 0 && !locOnly && locToks.length) {
+      for (var l = 0; l < locToks.length; l++) if (ix.area.indexOf(locToks[l]) >= 0) { score += 1; break; }
+    }
+    var km = loc ? alKmTo_(b, loc) : null;
+    if (score > 0 && km != null) score += Math.max(0, 1 - km / 60);
+    if (score >= 3 && typeHit) score += 1.5;   /* category bonus only strengthens a real keyword match */
+    if (score > 0 && alBool_(b.chain)) score -= 0.5;
+    if (score > 0) scored.push({ b: b, score: score, km: km, mine: mine });
+  }
+  scored.sort(function (x, y) {
+    if (y.score !== x.score) return y.score - x.score;
+    var ax = x.km == null ? 1e9 : x.km, ay = y.km == null ? 1e9 : y.km;
+    return ax - ay;
+  });
+  var out = [];
+  if (scored.length) {
+    var top = scored[0].score;
+    for (var r = 0; r < scored.length && out.length < limit; r++) {
+      if (scored[r].score >= 2 && scored[r].score >= top * 0.5) {
+        for (var key in scored[r].mine) found[key] = 1;
+        out.push({ b: scored[r].b, score: scored[r].score, km: scored[r].km });
+      }
+    }
+  }
+  var missing = [];
+  for (var mI = 0; mI < content.length; mI++) {
+    var w = content[mI].t;
+    if (!found[w] && !/^\d+$/.test(w) && missing.indexOf(w) < 0) missing.push(w);
+  }
+  return { hits: out, missing: missing };
+}
+function alSearch_(q, list, opts) { return alSearchFull_(q, list, opts).hits; }
+
+function alHas_(norm, words) {
+  var padded = " " + norm + " ";
+  for (var i = 0; i < words.length; i++) {
+    var w = alNorm_(words[i]);
+    if (w && padded.indexOf(" " + w + " ") >= 0) return true;
+    if (w && w.indexOf(" ") < 0 && /[؀-ۿ]/.test(w)) {
+      if (padded.indexOf(" ال" + w + " ") >= 0 || padded.indexOf(" و" + w + " ") >= 0) return true;
+    }
+  }
+  return false;
+}
+function alIntent_(q) {
+  var n = alNorm_(q), words = n ? n.split(" ").length : 0;
+  return {
+    emergency: alHas_(n, AL_INTENT_WORDS.emergency),
+    greeting: words <= 6 && alHas_(n, AL_INTENT_WORDS.greeting),
+    thanks: words <= 8 && alHas_(n, AL_INTENT_WORDS.thanks),
+    events: alHas_(n, AL_INTENT_WORDS.events),
+    when: alHas_(n, AL_INTENT_WORDS.when)
+  };
+}
+function alBlocked_(s) {
+  var w = alNorm_(s).split(" ");
+  for (var i = 0; i < w.length; i++) if (AL_BLOCK[w[i]]) return true;
+  return false;
+}
+/* A short label for the Opportunity Board when the AI is not available. */
+function alNeedLabel_(q) {
+  if (alBlocked_(q)) return "";
+  var words = alContentTokens_(q), skip = {};
+  var lists = [AL_INTENT_WORDS.greeting, AL_INTENT_WORDS.thanks, AL_INTENT_WORDS.when, AL_INTENT_WORDS.events];
+  for (var l = 0; l < lists.length; l++) for (var k = 0; k < lists[l].length; k++) skip[alNorm_(lists[l][k])] = 1;
+  var out = [];
+  for (var i = 0; i < words.length && out.length < 4; i++) {
+    if (!skip[words[i]] && out.indexOf(words[i]) < 0 && !/^\d+$/.test(words[i])) out.push(words[i]);
+  }
+  var s = out.join(" ");
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+}
+
+/* ---------- phones, links, distance ---------- */
+function alPhone_(raw) {
+  var s = alDigits_(raw).trim();
+  if (!s || s === "-") return null;
+  var plus = /^\s*\+/.test(s);
+  var d = s.replace(/\D/g, "");
+  if (!d) return null;
+  if (d.length <= 4) return { tel: d, wa: "", display: d, ok: true, mobile: false, short: true };
+  var intl;
+  if (plus) intl = d;
+  else if (d.indexOf("00") === 0) intl = d.slice(2);
+  else if (d.indexOf("971") === 0) intl = d;
+  else if (d.charAt(0) === "0") intl = "971" + d.slice(1);
+  else if (/^[2-9]\d{7,8}$/.test(d)) intl = "971" + d;
+  else intl = d;
+  var nat = intl.indexOf("971") === 0 ? intl.slice(3) : "";
+  if (nat && /^(600|800)\d{2,7}$/.test(nat)) {
+    var disp = nat.length >= 6 ? nat.slice(0, 3) + " " + nat.slice(3, 5) + " " + nat.slice(5) : nat;
+    return { tel: nat, wa: "", display: disp.trim(), ok: true, mobile: false, short: false };
+  }
+  var display = "+" + intl, mobile = false, ok;
+  if (nat) {
+    mobile = /^5\d{8}$/.test(nat);
+    if (mobile) display = "+971 " + nat.slice(0, 2) + " " + nat.slice(2, 5) + " " + nat.slice(5);
+    else if (/^[2-9]\d{7}$/.test(nat)) display = "+971 " + nat.charAt(0) + " " + nat.slice(1, 4) + " " + nat.slice(4);
+    ok = mobile || /^[2-9]\d{7}$/.test(nat);
+  } else {
+    ok = intl.length >= 8 && intl.length <= 15;
+  }
+  return { tel: "+" + intl, wa: intl, display: display, ok: ok, mobile: mobile, short: false };
+}
+function alSafeUrl_(u) {
+  u = String(u == null ? "" : u).trim();
+  if (!u || u === "-") return "";
+  if (!/^https?:\/\//i.test(u)) {
+    if (/^(www\.)?[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)+(\/\S*)?$/i.test(u)) u = "https://" + u;
+    else return "";
+  }
+  if (/[\u0000-\u001f<>\\]/.test(u)) return "";
+  return u.replace(/ /g, "%20").replace(/"/g, "%22").replace(/'/g, "%27");
+}
+function alMapsUrl_(b) {
+  var m = String(b.maps == null ? "" : b.maps).trim();
+  if (m === "-") return "";
+  var safe = alSafeUrl_(m);
+  if (safe) return safe;
+  if (/^-?\d{1,2}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?$/.test(m)) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(m.replace(/\s+/g, ""));
+  }
+  if (b.verification === "demo" || !b.name) return "";
+  var area = alCleanName_(b.area);
+  if (/^all uae$/i.test(area)) return "";
+  var query = alCleanName_(b.name) + (area ? ", " + area : "") + ", Abu Dhabi";
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+}
+function alKm_(a, b, c, d) {
+  var R = 6371, r = Math.PI / 180;
+  var dLat = (c - a) * r, dLng = (d - b) * r;
+  var x = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(a * r) * Math.cos(c * r) * Math.pow(Math.sin(dLng / 2), 2);
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+}
+function alAreaPoint_(area) {
+  var a = alNorm_(area);
+  if (!a || a.indexOf("between") === 0) return null;
+  var best = null, bestAt = 1e9;
+  for (var i = 0; i < AL_AREAS.length; i++) {
+    var at = a.indexOf(AL_AREAS[i][0]);
+    if (at >= 0 && at < bestAt) { bestAt = at; best = [AL_AREAS[i][1], AL_AREAS[i][2]]; }
+  }
+  return best;
+}
+function alPoint_(b) {
+  var lat = parseFloat(b.lat), lng = parseFloat(b.lng);
+  if (isFinite(lat) && isFinite(lng) && (lat !== 0 || lng !== 0) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return [lat, lng];
+  return alAreaPoint_(b.area);
+}
+function alKmTo_(b, loc) {
+  if (!loc || !isFinite(loc.lat) || !isFinite(loc.lng)) return null;
+  var p = alPoint_(b);
+  return p ? alKm_(loc.lat, loc.lng, p[0], p[1]) : null;
+}
+function alBool_(v) {
+  if (v === true) return true;
+  if (v === false || v == null) return false;
+  var s = String(v).trim().toLowerCase();
+  return s === "true" || s === "yes" || s === "y" || s === "1" || s === "x" || s === "✓" || s === "نعم";
+}
+
+/* The public shape of a directory row: what the website receives. */
+var AL_VERIFICATIONS = ["owner_confirmed", "public_listing", "official", "community", "demo"];
+function alPublic_(r, rating) {
+  var p = alPhone_(r.phone), w = alPhone_(r.whatsapp);
+  var v = String(r.verification || "").trim().toLowerCase();
+  if (AL_VERIFICATIONS.indexOf(v) < 0) v = "public_listing";
+  var lat = parseFloat(r.lat), lng = parseFloat(r.lng);
+  var out = {
+    id: String(r.id || "").trim(),
+    name: String(r.name || "").trim(),
+    name_ar: String(r.name_ar || "").trim(),
+    type: String(r.type || "").trim(),
+    area: String(r.area || "").trim(),
+    description: String(r.description || "").trim().slice(0, 500),
+    keywords: String(r.keywords || "").trim().slice(0, 900),
+    phone: p ? p.display : "",
+    tel: p ? p.tel : "",
+    wa: w && w.wa ? w.wa : "",
+    website: alSafeUrl_(r.website),
+    maps: "",
+    lat: isFinite(lat) ? lat : "",
+    lng: isFinite(lng) ? lng : "",
+    hours: String(r.hours || "").trim().slice(0, 80),
+    chain: alBool_(r.chain),
+    delivers_to_camp: alBool_(r.delivers_to_camp),
+    only_on_ask_liwa: alBool_(r.only_on_ask_liwa),
+    verification: v,
+    verified_on: String(r.verified_on || "").trim().slice(0, 10),
+    rating: rating || null
+  };
+  out.maps = alMapsUrl_({ maps: r.maps, name: out.name, area: out.area, verification: v });
+  return out;
+}
+
+/* ---------- events ---------- */
+function alFmtDate_(iso, lang) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+  if (!m) return String(iso || "");
+  var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  var L = lang === "ar" ? "ar" : "en";
+  return AL_DAYS[L][d.getUTCDay()] + " " + (+m[3]) + " " + AL_MONTHS[L][+m[2] - 1];
+}
+function alUpcoming_(events, today, max) {
+  var out = [];
+  for (var i = 0; i < (events || []).length; i++) {
+    var e = events[i];
+    if (!e || !e.title || !e.start) continue;
+    var end = e.end || e.start;
+    if (end >= today) out.push(e);
+  }
+  out.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+  return out.slice(0, max || 10);
+}
+function alEventLines_(events, today, lang, max) {
+  var T = AL_TEXT[lang] || AL_TEXT.en, list = alUpcoming_(events, today, 50), now = [], later = [];
+  for (var i = 0; i < list.length; i++) {
+    var e = list[i], end = e.end || e.start;
+    if (e.start <= today && end >= today) now.push(e); else later.push(e);
+  }
+  now.sort(function (a, b) { return (a.end || a.start) < (b.end || b.start) ? -1 : 1; });
+  var pick = now.concat(later).slice(0, max || 4), lines = [];
+  for (var j = 0; j < pick.length; j++) {
+    var ev = pick[j], endD = ev.end || ev.start;
+    var title = lang === "ar" && ev.title_ar ? ev.title_ar : ev.title;
+    var place = lang === "ar" && ev.place_ar ? ev.place_ar : ev.place;
+    var when = ev.start <= today ? T.today + (endD > today ? " (" + T.until + " " + alFmtDate_(endD, lang) + ")" : "")
+      : alFmtDate_(ev.start, lang) + (endD !== ev.start ? " - " + alFmtDate_(endD, lang) : "");
+    lines.push("• " + when + ": " + title + (place ? " (" + place + ")" : "") + (ev.time ? ", " + ev.time : ""));
+  }
+  return lines;
+}
+
+/* ---------- the no-AI brain (demo mode, offline mode, AI fallback) ---------- */
+function alUniq_(a) {
+  var o = [], s = {};
+  for (var i = 0; i < a.length; i++) if (a[i] && !s[a[i]]) { s[a[i]] = 1; o.push(a[i]); }
+  return o;
+}
+function alFallbackReply_(q, lang, list, events, loc, history, today) {
+  var T = AL_TEXT[lang] || AL_TEXT.en;
+  var intent = alIntent_(q);
+  var res = alSearchFull_(q, list, { loc: loc, limit: 4 });
+  var hits = res.hits, missing = res.missing;
+  if (!hits.length && history && history.length && alContentTokens_(q).length === 0) {   /* "and in Madinat Zayed?" */
+    for (var h = history.length - 1; h >= 0; h--) {
+      if (history[h] && history[h].role === "user" && history[h].text) {
+        hits = alSearch_(history[h].text + " " + q, list, { loc: loc, limit: 4 });
+        if (hits.length) missing = [];
+        break;
+      }
+    }
+  }
+  var ids = [], parts = [], unmet = false, need = "";
+  for (var i = 0; i < hits.length; i++) ids.push(hits[i].b.id);
+  if (intent.emergency) {
+    parts.push(T.emergency);
+    var em = [];
+    for (var e = 0; e < list.length; e++) if (list[e].id === "H00") em.push(list[e].id);
+    var hosp = alSearch_("hospital", list, { loc: loc, limit: 2 });
+    for (var k = 0; k < hosp.length; k++) em.push(hosp[k].b.id);
+    ids = alUniq_(em).slice(0, 3);
+  }
+  var evLines = (intent.events || (intent.when && !hits.length)) ? alEventLines_(events, today, lang, 4) : [];
+  if (evLines.length) parts.push(T.events + "\n" + evLines.join("\n"));
+  if (!intent.emergency) {
+    if (hits.length && missing.length && !intent.events && !alBlocked_(q)) {
+      parts.push(T.partial.replace("{x}", missing.join(" ")));
+      unmet = true;
+      need = alNeedLabel_(q);
+    } else if (hits.length) {
+      var callable = false;
+      for (var hc = 0; hc < hits.length; hc++) if (hits[hc].b.tel || hits[hc].b.phone) callable = true;
+      parts.push(callable ? T.found : T.foundPlain);
+    }
+    else if (!evLines.length) {
+      if (intent.greeting) parts.push(T.greeting);
+      else if (intent.thanks) parts.push(T.thanks);
+      else if (loc && !alContentTokens_(q).length) {
+        var near = [];
+        for (var n = 0; n < list.length; n++) {
+          var km = alKmTo_(list[n], loc);
+          if (km != null && list[n].id !== "H00") near.push({ id: list[n].id, km: km });
+        }
+        near.sort(function (a, b) { return a.km - b.km; });
+        for (var z = 0; z < near.length && z < 4; z++) ids.push(near[z].id);
+        parts.push(ids.length ? T.nearest : T.notFound);
+      } else if (!alContentTokens_(q).length) {
+        parts.push(T.greeting);
+      } else {
+        parts.push(T.notFound);
+        unmet = true;
+        need = alNeedLabel_(q);
+      }
+    }
+  }
+  return { reply: parts.join("\n\n"), ids: ids, unmet: unmet, need_en: lang === "en" ? need : "", need_ar: lang === "ar" ? need : "" };
+}
+/* </SHARED> ================================================================ */
+
+/* <SNAPSHOT> generated by tools/build.js: offline copy of the directory for demo/offline mode */
+var SNAPSHOT = {"directory":[{"id":"L01","name":"Liwa Hotel","name_ar":"فندق ليوا","type":"Stay","area":"Mezaira'a","description":"Hilltop hotel overlooking Liwa Oasis and the Empty Quarter, with rooms, villas, an outdoor pool and on-site restaurants. Breakfast available.","keywords":"hotel, hotels, stay, sleep, room, rooms, accommodation, overnight, booking, resort, pool, فندق, فنادق, اقامة, غرفة, غرف, سكن, مبيت, منتجع, restaurant, dinner, lunch, breakfast, buffet, مطعم, عشاء, غداء, فطور, ريوق","phone":"+971 2 894 8000","tel":"+97128948000","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Liwa%20Hotel%2C%20Mezaira'a%2C%20Abu%20Dhabi","lat":23.14443,"lng":53.79117,"hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"L02","name":"Western Hotel Liwa","name_ar":"","type":"Stay","area":"Mezaira'a","description":"3-star hotel near Mezaira'a with two restaurants, an outdoor pool and a children's pool.","keywords":"hotel, hotels, stay, sleep, room, rooms, accommodation, overnight, booking, resort, pool, فندق, فنادق, اقامة, غرفة, غرف, سكن, مبيت, منتجع, restaurant, family, kids pool, مطعم, عائلة","phone":"+971 2 894 4777","tel":"+97128944777","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Western%20Hotel%20Liwa%2C%20Mezaira'a%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"L03","name":"Tilal Liwa Hotel (Tilal Liwa Desert Retreat)","name_ar":"فندق تلال ليوا","type":"Stay","area":"Between Madinat Zayed and Liwa","description":"Desert resort hotel on the edge of the Empty Quarter with two restaurants, pool, spa, kids' club and desert activity packages.","keywords":"hotel, hotels, stay, sleep, room, rooms, accommodation, overnight, booking, resort, pool, فندق, فنادق, اقامة, غرفة, غرف, سكن, مبيت, منتجع, spa, kids club, desert safari, family, restaurant, سفاري, عائلة, مطعم","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Tilal%20Liwa%20Hotel%2C%20Between%20Madinat%20Zayed%20and%20Liwa%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"L04","name":"Bab Al Nojoum Bateen Liwa","name_ar":"باب النجوم بطين ليوا","type":"Stay","area":"Mezaira'a (Tal Moreeb Road)","description":"Desert resort on Tal Moreeb Road near Mezaira'a, highly rated by guests for its quiet setting.","keywords":"hotel, hotels, stay, sleep, room, rooms, accommodation, overnight, booking, resort, pool, فندق, فنادق, اقامة, غرفة, غرف, سكن, مبيت, منتجع, desert camp, glamping, quiet, near moreeb, مخيم, هدوء","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Bab%20Al%20Nojoum%20Bateen%20Liwa%2C%20Mezaira'a%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"L05","name":"Qasr Al Sarab Desert Resort by Anantara","name_ar":"قصر السراب","type":"Stay","area":"Liwa desert","description":"Luxury desert resort deep in the Liwa dunes, with restaurants including Suhail and Ghadeer.","keywords":"hotel, hotels, stay, sleep, room, rooms, accommodation, overnight, booking, resort, pool, فندق, فنادق, اقامة, غرفة, غرف, سكن, مبيت, منتجع, luxury, fine dining, restaurant, dinner, فخم, مطعم, عشاء","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Qasr%20Al%20Sarab%20Desert%20Resort%20by%20Anantara%2C%20Liwa%20desert%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":true,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"F01","name":"Green Liwa Oasis Restaurant (Liwa Hotel)","name_ar":"","type":"Food & cafés","area":"Mezaira'a","description":"Restaurant inside Liwa Hotel with pool views. Breakfast, lunch and dinner for hotel guests and visitors.","keywords":"restaurant, food, eat, dinner, lunch, breakfast, buffet, meal, sit down, family, مطعم, اكل, عشاء, غداء, فطور, ريوق, وجبة","phone":"+971 2 894 8000","tel":"+97128948000","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Green%20Liwa%20Oasis%20Restaurant%2C%20Mezaira'a%2C%20Abu%20Dhabi","lat":23.14443,"lng":53.79117,"hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"F02","name":"Rattan Café (Dhafeer Fort)","name_ar":"","type":"Food & cafés","area":"Liwa Oasis (Dhafeer Fort)","description":"Cosy café next to Dhafeer Fort, with coffee and views over the golden dunes.","keywords":"cafe, café, coffee, coffee shop, karak, tea, chai, hot drinks, sit down, hangout, مقهى, كافيه, قهوة, كرك, شاي, جلسة, fort, view, dunes, حصن, اطلالة","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Rattan%20Caf%C3%A9%2C%20Liwa%20Oasis%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"F03","name":"Al Maha Cafe","name_ar":"مقهى المها","type":"Food & cafés","area":"Liwa","description":"Café in Liwa. Call to check the menu and opening hours.","keywords":"cafe, café, coffee, coffee shop, karak, tea, chai, hot drinks, sit down, hangout, مقهى, كافيه, قهوة, كرك, شاي, جلسة, snacks","phone":"+971 56 543 4233","tel":"+971565434233","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Al%20Maha%20Cafe%2C%20Liwa%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"F04","name":"Hazzaa Cafe","name_ar":"","type":"Food & cafés","area":"Mezaira'a","description":"Café a few minutes' drive from Liwa Hotel in Mezaira'a.","keywords":"cafe, café, coffee, coffee shop, karak, tea, chai, hot drinks, sit down, hangout, مقهى, كافيه, قهوة, كرك, شاي, جلسة","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Hazzaa%20Cafe%2C%20Mezaira'a%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"F05","name":"Western Coffee Shop","name_ar":"","type":"Food & cafés","area":"Mezaira'a","description":"Coffee shop a few minutes' drive from Liwa Hotel in Mezaira'a.","keywords":"cafe, café, coffee, coffee shop, karak, tea, chai, hot drinks, sit down, hangout, مقهى, كافيه, قهوة, كرك, شاي, جلسة","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Western%20Coffee%20Shop%2C%20Mezaira'a%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"F06","name":"KFC Liwa","name_ar":"كنتاكي ليوا","type":"Food & cafés","area":"Liwa","description":"Fast-food chicken restaurant.","keywords":"kfc, fried chicken, chicken, burger, fast food, fries, meal, dinner, lunch, takeaway, restaurant, food, eat, دجاج, برجر, وجبات سريعة, كنتاكي, مطعم, اكل","phone":"600 52 2252","tel":"600522252","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=KFC%20Liwa%2C%20Liwa%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":true,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"D01","name":"Liwa Dates (Liwa branch)","name_ar":"تمور ليوا - فرع ليوا","type":"Dates & farms","area":"Liwa (farm next to the new police station)","description":"Local date company selling Liwa dates, date products and gift packs. The Liwa branch is at a farm next to the new police station.","keywords":"dates, date, fresh dates, rutab, ratab, tamr, khalas, date shop, date farm, farm, gift, gift box, souvenir, take home, local produce, تمر, تمور, رطب, خلاص, طازج, طازجة, مزرعة, هدية, هدايا","phone":"+971 54 506 1225","tel":"+971545061225","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Liwa%20Dates%2C%20Liwa%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"8 am - 11 pm","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"D02","name":"Liwa Dates (Madinat Zayed branch)","name_ar":"تمور ليوا - فرع مدينة زايد","type":"Dates & farms","area":"Madinat Zayed","description":"Liwa Dates shop on Mubarak Bin Mohammed Street (Building 9), Zayed City. Also delivers through talabat in Zayed City.","keywords":"dates, date, fresh dates, rutab, tamr, khalas, date shop, gift, gift box, souvenir, take home, delivery, تمر, تمور, رطب, طازج, طازجة, هدية, هدايا, توصيل","phone":"+971 54 506 1225","tel":"+971545061225","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Liwa%20Dates%2C%20Madinat%20Zayed%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"8 am - 11 pm","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"G01","name":"Al Dhafra Co-op (Mezaira'a)","name_ar":"","type":"Groceries","area":"Mezaira'a (road to Madinat Zayed)","description":"The best place in Liwa to stock up on food and water. It is at the end of a commercial strip on the road to Madinat Zayed, next to a 24-hour petrol station, and has an ATM.","keywords":"grocery, groceries, supermarket, hypermarket, store, food shopping, water, drinking water, snacks, drinks, bread, milk, camping food, supplies, essentials, بقالة, سوبرماركت, هايبرماركت, ماء, ماي, مشروبات, خبز, حليب, اغراض, مقاضي, atm, cash, bank, صراف, كاش","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Al%20Dhafra%20Co-op%2C%20Mezaira'a%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":true,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"G02","name":"LuLu Hypermarket Madinat Zayed","name_ar":"لولو هايبرماركت مدينة زايد","type":"Groceries","area":"Madinat Zayed (Madinat Zayed Shopping Centre)","description":"Large hypermarket in Madinat Zayed Shopping Centre for groceries, water and household items.","keywords":"grocery, groceries, supermarket, hypermarket, store, food shopping, water, drinking water, snacks, drinks, bread, milk, camping food, supplies, essentials, بقالة, سوبرماركت, هايبرماركت, ماء, ماي, مشروبات, خبز, حليب, اغراض, مقاضي, household, big shop, mall, منزلية, مول","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=LuLu%20Hypermarket%20Madinat%20Zayed%2C%20Madinat%20Zayed%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":true,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"U01","name":"ADNOC petrol station (Mezaira'a, 24h)","name_ar":"محطة أدنوك - المزيرعة","type":"Fuel & car care","area":"Mezaira'a (road to Madinat Zayed)","description":"24-hour ADNOC petrol station on the road in from Madinat Zayed, next to the Co-op.","keywords":"fuel, petrol, gas, gasoline, diesel, benzine, petrol station, gas station, fuel station, adnoc, fill up, tank, convenience store, بنزين, وقود, محطة, محطة بترول, ديزل, ادنوك, تفويل","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=ADNOC%20petrol%20station%2C%20Mezaira'a%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"24 hours","chain":true,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"U02","name":"ADNOC petrol station (Hameem)","name_ar":"محطة أدنوك - حميم","type":"Fuel & car care","area":"Hameem","description":"ADNOC station in Hameem, the eastern way into the Liwa crescent. Fill up before heading to the dunes.","keywords":"fuel, petrol, gas, gasoline, diesel, benzine, petrol station, gas station, fuel station, adnoc, fill up, tank, convenience store, بنزين, وقود, محطة, محطة بترول, ديزل, ادنوك, تفويل","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=ADNOC%20petrol%20station%2C%20Hameem%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":true,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"H00","name":"UAE emergency numbers","name_ar":"أرقام الطوارئ في الإمارات","type":"Health & emergency","area":"All UAE","description":"Police 999, Ambulance 998, Civil Defence (fire) 997. Call straight away in any emergency.","keywords":"emergency, police, ambulance, accident, sos, danger, lost, stuck, crash, 999, 998, 997, طوارئ, شرطة, اسعاف, حريق, حادث, نجدة, ضايع, عالق","phone":"999","tel":"999","wa":"","website":"","maps":"","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"official","verified_on":"","rating":null},{"id":"H01","name":"Liwa Hospital (SEHA)","name_ar":"مستشفى ليوا","type":"Health & emergency","area":"Liwa (Al Shifa Street)","description":"Government hospital (SEHA network) with 24-hour emergency care.","keywords":"hospital, doctor, clinic, emergency, er, injury, injured, sick, ill, medical, first aid, مستشفى, طبيب, دكتور, عيادة, طوارئ, مريض, اصابة, علاج","phone":"+971 2 882 2571","tel":"+97128822571","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Liwa%20Hospital%2C%20Liwa%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"24 hours (emergency)","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"H02","name":"Madinat Zayed Hospital (SEHA)","name_ar":"مستشفى مدينة زايد","type":"Health & emergency","area":"Madinat Zayed","description":"Government hospital (SEHA network) in Madinat Zayed.","keywords":"hospital, doctor, clinic, emergency, er, injury, injured, sick, ill, medical, first aid, مستشفى, طبيب, دكتور, عيادة, طوارئ, مريض, اصابة, علاج","phone":"+971 2 884 4444","tel":"+97128844444","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Madinat%20Zayed%20Hospital%2C%20Madinat%20Zayed%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"S01","name":"Tal Moreeb (Moreeb Dune)","name_ar":"تل مرعب","type":"Heritage & sights","area":"Tal Moreeb","description":"One of the world's tallest dunes (about 300 m) and home of the Liwa International Festival. A paved road runs to its base, about 20 minutes' drive from Mezaira'a.","keywords":"tal moreeb, moreeb, moreeb dune, dune, big dune, tallest dune, hill climb, sunset, view, photos, sand, تل مرعب, مرعب, طعس, كثبان, غروب, رمال","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Tal%20Moreeb%2C%20Tal%20Moreeb%2C%20Abu%20Dhabi","lat":22.979667,"lng":53.786222,"hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"official","verified_on":"","rating":null},{"id":"S02","name":"Mezaira'a Fort","name_ar":"حصن المزيرعة","type":"Heritage & sights","area":"Mezaira'a","description":"Restored fort in Liwa's main town. Hosts a cultural experience during the Liwa International Festival.","keywords":"fort, forts, heritage, history, culture, castle, tower, sightseeing, attraction, things to do, photos, حصن, حصون, قلعة, تراث, تاريخ, ثقافة, برج, معالم, سياحة","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Mezaira'a%20Fort%2C%20Mezaira'a%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"S03","name":"Dhafeer Fort","name_ar":"حصن ظفير","type":"Heritage & sights","area":"Liwa Oasis (Dhafeer)","description":"Two-storey mudbrick fort, rebuilt in 1996 and free to visit. Rattan Café is next door. Retail and dining pop-ups here during the festival.","keywords":"fort, forts, heritage, history, culture, castle, tower, sightseeing, attraction, things to do, photos, حصن, حصون, قلعة, تراث, تاريخ, ثقافة, برج, معالم, سياحة, free, cafe, coffee, مجاني, مقهى","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Dhafeer%20Fort%2C%20Liwa%20Oasis%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"S04","name":"Al Meel Fort","name_ar":"حصن الميل","type":"Heritage & sights","area":"Liwa Oasis","description":"Reconstructed historic fort, thought to date from the early 1800s. Retail and dining pop-ups here during the festival.","keywords":"fort, forts, heritage, history, culture, castle, tower, sightseeing, attraction, things to do, photos, حصن, حصون, قلعة, تراث, تاريخ, ثقافة, برج, معالم, سياحة, shopping, dining, market, سوق","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Al%20Meel%20Fort%2C%20Liwa%20Oasis%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"official","verified_on":"","rating":null},{"id":"S05","name":"Al Yabbana Fort","name_ar":"","type":"Heritage & sights","area":"Liwa Oasis (east)","description":"The easternmost of the Liwa forts. Retail and dining pop-ups here during the festival.","keywords":"fort, forts, heritage, history, culture, castle, tower, sightseeing, attraction, things to do, photos, حصن, حصون, قلعة, تراث, تاريخ, ثقافة, برج, معالم, سياحة, shopping, dining, market, سوق","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Al%20Yabbana%20Fort%2C%20Liwa%20Oasis%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"S06","name":"Khanour Fort","name_ar":"","type":"Heritage & sights","area":"Liwa Oasis","description":"Fort hosting traditional crafts during the Liwa International Festival.","keywords":"fort, forts, heritage, history, culture, castle, tower, sightseeing, attraction, things to do, photos, حصن, حصون, قلعة, تراث, تاريخ, ثقافة, برج, معالم, سياحة, crafts, handicrafts, handmade, workshop, حرف, حرف يدوية, ورشة","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Khanour%20Fort%2C%20Liwa%20Oasis%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"S07","name":"Qutuf Fort","name_ar":"حصن قطوف","type":"Heritage & sights","area":"Liwa Oasis (west)","description":"Restored fort in western Liwa, one of the stops on the Liwa forts route.","keywords":"fort, forts, heritage, history, culture, castle, tower, sightseeing, attraction, things to do, photos, حصن, حصون, قلعة, تراث, تاريخ, ثقافة, برج, معالم, سياحة","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Qutuf%20Fort%2C%20Liwa%20Oasis%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"S08","name":"Mariah Al Gharbia Fort","name_ar":"حصن مارية الغربية","type":"Heritage & sights","area":"Liwa Oasis (far west)","description":"Restored fort in the far west of Liwa, about 30 minutes' drive from Mezaira'a.","keywords":"fort, forts, heritage, history, culture, castle, tower, sightseeing, attraction, things to do, photos, حصن, حصون, قلعة, تراث, تاريخ, ثقافة, برج, معالم, سياحة","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Mariah%20Al%20Gharbia%20Fort%2C%20Liwa%20Oasis%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"S09","name":"Al Dhafra Fort","name_ar":"حصن الظفرة","type":"Heritage & sights","area":"Liwa Oasis","description":"A good first stop for an introduction to the region's history, traditions, communities and nature before touring the other forts.","keywords":"fort, forts, heritage, history, culture, castle, tower, sightseeing, attraction, things to do, photos, حصن, حصون, قلعة, تراث, تاريخ, ثقافة, برج, معالم, سياحة, introduction, museum, learn, متحف","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Al%20Dhafra%20Fort%2C%20Liwa%20Oasis%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"S10","name":"Discover Liwa Driving Tour (audio guide)","name_ar":"","type":"Experiences","area":"Liwa Oasis","description":"Self-guided audio driving tour of the Liwa forts, from Al Yabbana Fort in the east to Umm Hisn Tower in the west.","keywords":"audio tour, audio guide, driving tour, tour, guide, self guided, forts tour, road trip, جولة, دليل صوتي, جولة صوتية","phone":"","tel":"","wa":"","website":"https://voicemap.me/tour/liwa-oasis/discover-liwa-driving-tour","maps":"","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"public_listing","verified_on":"","rating":null},{"id":"E01","name":"Liwa Village (Liwa International Festival)","name_ar":"قرية ليوا - مهرجان ليوا الدولي","type":"Festival","area":"Tal Moreeb","description":"The festival's heritage village, with a falconry tent, poetry house, traditional games, Emirati majlis, live gahwa workshop, market and dining. Open 4 PM to 12 AM, 11 Dec to 2 Jan.","keywords":"liwa village, festival, liwa festival, heritage village, market, souq, shopping, dining, food stalls, falcon, falconry, poetry, gahwa, arabic coffee, kids, family, activities, games, camel ride, things to do, قرية ليوا, مهرجان, سوق, صقور, قهوة عربية, العاب, اطفال, عائلة, ركوب الجمال, فعاليات","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Liwa%20Village%2C%20Tal%20Moreeb%2C%20Abu%20Dhabi","lat":22.979667,"lng":53.786222,"hours":"4 PM - 12 AM (11 Dec - 2 Jan)","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"official","verified_on":"","rating":null},{"id":"E02","name":"Festival camping & RV booking (official app)","name_ar":"","type":"Festival","area":"Tal Moreeb","description":"Official camping spots and RV parking at Tal Moreeb are booked through the Liwa International Festival's official app, which also has the event calendar.","keywords":"camping, camp, campsite, camp spot, tent spot, rv, caravan, booking, book, app, official app, where to camp, تخييم, مخيم, كشتة, كرفان, حجز, تطبيق","phone":"","tel":"","wa":"","website":"","maps":"","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"official","verified_on":"","rating":null},{"id":"E03","name":"Al Dhafra Festival (camel mazayna)","name_ar":"مهرجان الظفرة","type":"Festival","area":"Madinat Zayed","description":"The UAE's biggest camel beauty festival, with a heritage market. Cash-prize rounds 12-19 Dec 2026; Al Romooz elite rounds 3-12 Jan 2027.","keywords":"camel, camels, camel festival, mazayna, camel beauty, al dhafra festival, heritage market, heritage, ابل, جمال, مزاينة, مهرجان الظفرة, سوق, تراث","phone":"","tel":"","wa":"","website":"","maps":"https://www.google.com/maps/search/?api=1&query=Al%20Dhafra%20Festival%2C%20Madinat%20Zayed%2C%20Abu%20Dhabi","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"official","verified_on":"","rating":null},{"id":"E04","name":"Liwa Date Festival","name_ar":"مهرجان ليوا للرطب","type":"Festival","area":"Liwa","description":"Annual summer festival of Liwa dates, held in July. It does not run in winter.","keywords":"date festival, dates festival, rutab festival, summer festival, مهرجان الرطب, مهرجان ليوا للرطب","phone":"","tel":"","wa":"","website":"","maps":"","lat":"","lng":"","hours":"","chain":false,"delivers_to_camp":false,"only_on_ask_liwa":false,"verification":"official","verified_on":"","rating":null}],"events":[{"title":"Liwa International Festival (Liwa Village open)","title_ar":"مهرجان ليوا الدولي - قرية ليوا","start":"2026-12-11","end":"2027-01-02","time":"4 PM - 12 AM","place":"Tal Moreeb","place_ar":"تل مرعب","description":"Heritage village, market, dining, shows and family activities."},{"title":"Freestyle Display","title_ar":"استعراض الفري ستايل","start":"2026-12-11","end":"2026-12-12","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Motorbike Drag Race","title_ar":"سباق تسارع الدراجات النارية","start":"2026-12-13","end":"2026-12-13","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Falcon Race","title_ar":"سباق الصقور","start":"2026-12-14","end":"2026-12-16","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Sand Freestyle Display","title_ar":"استعراض الرمال الحر","start":"2026-12-18","end":"2026-12-19","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Liwa Sign Climb Challenge","title_ar":"تحدي صعود علامة ليوا","start":"2026-12-19","end":"2026-12-19","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Nitro Circus (festival debut)","title_ar":"عرض نيترو سيركس","start":"2026-12-19","end":"2026-12-20","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Liwa UTV Track","title_ar":"مسار ليوا للمركبات الرملية","start":"2026-12-20","end":"2026-12-20","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Cycling race","title_ar":"سباق الدراجات الهوائية","start":"2026-12-21","end":"2026-12-21","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Freestyle Display","title_ar":"استعراض الفري ستايل","start":"2026-12-21","end":"2026-12-22","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Traditional Pigeon Race","title_ar":"سباق الحمام التقليدي","start":"2026-12-22","end":"2026-12-23","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Liwa Festival Community Run","title_ar":"الجري المجتمعي لمهرجان ليوا","start":"2026-12-23","end":"2026-12-23","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Liwa Burnout Challenge","title_ar":"تحدي ليوا للتفحيط","start":"2026-12-24","end":"2026-12-24","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Padel tournament","title_ar":"بطولة البادل","start":"2026-12-24","end":"2026-12-25","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Liwa Drift","title_ar":"ليوا درفت","start":"2026-12-25","end":"2026-12-26","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Sand Freestyle Display","title_ar":"استعراض الرمال الحر","start":"2026-12-27","end":"2026-12-28","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Fitness tour","title_ar":"جولة اللياقة","start":"2026-12-29","end":"2026-12-29","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":""},{"title":"Tal Moreeb Car Championship finale","title_ar":"ختام بطولة تل مرعب للسيارات","start":"2026-12-30","end":"2027-01-02","time":"","place":"Tal Moreeb","place_ar":"تل مرعب","description":"Hill-climb motorsport finale on the big dune."},{"title":"Fort pop-ups: retail and dining at Dhafeer, Al Meel and Al Yabbana forts; crafts at Khanour Fort; cultural experience at Mezaira'a Fort","title_ar":"فعاليات الحصون: تسوق ومأكولات في حصون ظفير والميل واليبانة، وحرف تقليدية في حصن خنور، وتجربة ثقافية في حصن المزيرعة","start":"2026-12-11","end":"2027-01-02","time":"","place":"Liwa forts","place_ar":"حصون ليوا","description":""},{"title":"Al Dhafra Festival: camel mazayna cash-prize rounds","title_ar":"مهرجان الظفرة: أشواط الجوائز النقدية لمزاينة الإبل","start":"2026-12-12","end":"2026-12-19","time":"","place":"Madinat Zayed","place_ar":"مدينة زايد","description":"Camel beauty contest with a heritage market."},{"title":"Al Dhafra Festival: Al Romooz elite rounds","title_ar":"مهرجان الظفرة: أشواط الرموز","start":"2027-01-03","end":"2027-01-12","time":"","place":"Madinat Zayed","place_ar":"مدينة زايد","description":"Final elite rounds of the camel mazayna."}]};
+/* </SNAPSHOT> */
+
+var I18N = {
+  en: {
+    "brand": "Ask Liwa", "nav.skip": "Skip to the chat",
+    "nav.how": "How it works", "nav.explore": "Explore", "nav.board": "Opportunity Board", "nav.add": "Add info", "nav.ask": "Ask now",
+    "nav.lang": "عربي", "nav.langAria": "Switch to Arabic",
+    "hero.eyebrow": "Liwa International Festival · 11 Dec – 2 Jan",
+    "hero.t1": "Ask anything.", "hero.t2a": "Find ", "hero.t2b": "local", "hero.t2c": ".",
+    "hero.lead": "Your free guide to Al Dhafra's farms, cafés, shops and hidden gems. Every question you ask helps local people build what visitors need.",
+    "hero.start": "💬 Start asking", "hero.list": "🏪 List your business", "hero.share": "📤 Share",
+    "stat.vl": "festival visitors last year", "stat.f": "Free", "stat.fl": "no app, no sign-up", "stat.ll": "ask in Arabic or English",
+    "chat.status": "● Online · local answers only", "chat.ph": "Ask in English or عربي…", "chat.inputLabel": "Your question", "chat.send": "Send",
+    "chat.welcome": "Marhaba! 👋 I'm Ask Liwa. Ask me where to eat, buy dates, fill up, find a doctor, or what's on at the festival.\n\nأهلاً! اسألني عن أي شي في الظفرة.",
+    "chat.typing": "Ask Liwa is typing", "chat.helpful": "Helpful?", "chat.thanks": "Thanks for the feedback!",
+    "mode.demo": "Demo", "mode.live": "Live", "mode.offline": "Offline", "mode.connecting": "Connecting…",
+    "chip.near": "📍 Near me", "chip.nearOn": "📍 Near me ✓", "chip.dates": "🌴 Fresh dates", "chip.breakfast": "☕ Breakfast", "chip.fuel": "⛽ Fuel", "chip.events": "🎉 What's on today?",
+    "q.near": "What's near me?", "q.dates": "Where can I buy fresh Liwa dates?", "q.breakfast": "Where can I get breakfast or coffee nearby?",
+    "q.fuel": "Where is the nearest petrol station?", "q.events": "What's on at the festival today?", "q.food": "Where can I eat or get coffee nearby?",
+    "q.camping": "Where can I buy firewood and camping supplies?", "q.heritage": "What heritage places and forts can I visit in Liwa?",
+    "q.stay": "Where can I stay overnight near Liwa?", "q.health": "Where is the nearest hospital?",
+    "how.k": "How it works", "how.t": "Three taps to local.", "how.s": "No downloads. No accounts. Just ask, like you'd ask a friend from Liwa.",
+    "how.1t": "Ask", "how.1p": "Type your question in Arabic or English, or scan an Ask Liwa QR code at a local shop or café.",
+    "how.2t": "Find", "how.2p": "Get real local places from our directory. Every listing shows where its details came from. No made-up answers.",
+    "how.3t": "Go", "how.3p": "Call, WhatsApp or get directions in one tap. Your money stays in Al Dhafra.",
+    "ex.k": "Explore Al Dhafra", "ex.t": "More than the dune.",
+    "ex.s": "Tal Moreeb is just the start. Liwa, Mezaira'a and Madinat Zayed are full of farms, food and heritage most visitors never find.",
+    "cat.dates": "Dates & farms", "cat.datesP": "Fresh from Liwa's oasis", "cat.food": "Food & cafés", "cat.foodP": "Emirati flavours, local hands",
+    "cat.camping": "Camping supplies", "cat.campingP": "Firewood, ice, gear", "cat.fuel": "Fuel & car care", "cat.fuelP": "After the dunes",
+    "cat.heritage": "Heritage & forts", "cat.heritageP": "Forts, crafts, stories", "cat.events": "What's on", "cat.eventsP": "Festival schedule",
+    "cat.stay": "Places to stay", "cat.stayP": "Hotels and desert resorts", "cat.health": "Health & emergency", "cat.healthP": "Hospitals and key numbers",
+    "board.k": "The Opportunity Board", "board.t": "Every unanswered question is a business waiting to happen.",
+    "board.s": "When Ask Liwa can't find what a visitor wants, we don't forget it. We count it, rank it and show it publicly, so young people and families in Al Dhafra know exactly what to start next.",
+    "board.card": "🔥 What visitors wanted but couldn't find", "board.live": "Updated live during the festival",
+    "board.offer": "I can offer this →", "board.req": "requests",
+    "board.noteDemo": "Example data for illustration. Live numbers appear once Ask Liwa is connected.",
+    "board.noteLive": "Live from real visitor questions in the last {days} days. A need appears once {min} or more visitors asked for it.",
+    "board.empty": "No unmet requests yet. Ask Ask Liwa for something it can't find, and it will show up here once others ask too.",
+    "board.loading": "Loading live data…",
+    "impact.k": "Live pilot", "impact.t": "Proof, not promises.",
+    "impact.s": "Real numbers from the Ask Liwa pilot since {since}, updated live.",
+    "impact.demo": "Live numbers appear here once the backend is connected.",
+    "impact.q": "questions asked", "impact.v": "visitors helped", "impact.c": "calls, WhatsApps and directions to local places",
+    "impact.p": "places in the directory", "impact.o": "confirmed by their owners", "impact.h": "found the answer helpful",
+    "mission.k": "Our mission",
+    "mission.q": "To keep the value of every visit in Al Dhafra, by connecting visitors with local people and turning what visitors need into new local opportunities.",
+    "val.1t": "Local first", "val.1p": "Family and local businesses come first. Chains only when nothing local fits.",
+    "val.2t": "Honest answers", "val.2p": "Every listing shows its source. If we don't know, we say so.",
+    "val.3t": "Open to all", "val.3p": "Free, no app, Arabic and English.",
+    "val.4t": "Privacy", "val.4p": "No sign-up, no names. Questions are stored anonymously.",
+    "val.5t": "Shared data", "val.5p": "Visitor demand is published for the whole community.",
+    "add.k": "Help Ask Liwa", "add.t": "Know something we don't?",
+    "add.s": "Add a place, fix a detail or leave a tip. A volunteer checks every submission before it goes live.",
+    "add.newT": "➕ Add a place", "add.newP": "Farms, home kitchens, shops, guides: anything visitors need.",
+    "add.fixT": "✏️ Fix a detail", "add.fixP": "Wrong number? Closed? New hours? Tell us.",
+    "add.revT": "⭐ Review a place", "add.revP": "Share a tip that helps the next visitor.",
+    "biz.t": "Own a business in Al Dhafra?",
+    "biz.p": "Get listed for free and let visitors find you. Farms, cafés, shops, home businesses: if you serve visitors, we want you on Ask Liwa.",
+    "biz.btn": "📲 List my business", "biz.wa": "💬 Or WhatsApp us",
+    "foot.1": "Built for the Tatweer Hackathon Edition 2, Track 2: Community.",
+    "foot.2": "Answers come only from our directory of local places, and each listing shows where its details came from. Always call ahead for anything time-sensitive.",
+    "foot.privacy": "Privacy: we never ask for your name. Questions are stored anonymously with a random ID so we can count visitors. Your location is only used to sort results and is never stored.",
+    "foot.src": "Visitor figure:", "foot.report": "Report a problem",
+    "card.call": "📞", "card.wa": "💬 WhatsApp", "card.dir": "📍 Directions", "card.web": "🌐 Website", "card.review": "⭐ Review", "card.fix": "✏️ Fix info",
+    "card.km": "~{km} km away", "card.rating": "★ {avg} ({count})",
+    "badge.owner_confirmed": "✅ Confirmed by owner", "badge.public_listing": "From public listings", "badge.official": "🏛️ Official info",
+    "badge.community": "👥 Added by visitors, checked", "badge.demo": "Demo",
+    "tag.camp": "Delivers to your camp", "tag.only": "Only on Ask Liwa", "tag.chain": "Chain",
+    "wa.text": "Hi! I found you on Ask Liwa 🐪",
+    "m.newT": "Add a place", "m.fixT": "Fix a detail", "m.revT": "Review a place",
+    "m.tabNew": "➕ New place", "m.tabFix": "✏️ Fix", "m.tabRev": "⭐ Review",
+    "m.intro": "A volunteer checks every submission before it goes live.",
+    "m.place": "Which place? *", "m.placePick": "Choose a place…",
+    "m.name": "Place name *", "m.type": "Type", "m.area": "Area",
+    "m.desc": "What do they offer? *", "m.descPh": "e.g. fresh dates and gift boxes, delivers to camps at Tal Moreeb",
+    "m.wrong": "What's wrong? *", "m.wrongPh": "e.g. the number doesn't work, they now open at 5 PM",
+    "m.phone": "Phone", "m.newPhone": "New phone (optional)", "m.wa": "WhatsApp (if different)",
+    "m.maps": "Google Maps link (optional)", "m.mapsHint": "In Google Maps: Share › Copy link.",
+    "m.hours": "Opening hours (optional)", "m.hoursPh": "e.g. 4 PM – 12 AM",
+    "m.closed": "This place has closed permanently", "m.owner": "This is my business",
+    "m.rating": "Your rating *", "m.review": "Your tip or review *", "m.reviewPh": "e.g. great karak, and they sell firewood too",
+    "m.contact": "Your contact (optional, private)", "m.contactHint": "Phone or email, only used to confirm details. Never shown publicly.",
+    "m.send": "Send for review", "m.cancel": "Cancel", "m.close": "Close", "m.sending": "Sending…",
+    "m.ok": "Thank you! 🙏 A volunteer will check it before it goes live.",
+    "m.demo": "Demo mode: nothing was sent. Once the backend is connected, this goes to the moderation sheet.",
+    "m.err.required": "Please fill in the fields marked *.", "m.err.rating": "Please choose a rating.", "m.err.place": "Please choose a place.",
+    "m.err.net": "Couldn't send. Please check your connection and try again.", "m.err.too_many": "You've sent a lot already. Please try again later.",
+    "m.err.generic": "Something went wrong. Please try again.",
+    "toast.locOn": "📍 Location on: I'll sort places by distance.", "toast.locOff": "Location off.",
+    "toast.locFail": "Couldn't get your location. You can still type an area, like \"near Moreeb\".",
+    "toast.copied": "Link copied!", "share.text": "Ask Liwa: free local guide to Liwa & Al Dhafra, in Arabic and English 🐪"
+  },
+  ar: {
+    "brand": "اسأل ليوا", "nav.skip": "انتقل إلى المحادثة",
+    "nav.how": "كيف يعمل", "nav.explore": "استكشف", "nav.board": "لوحة الفرص", "nav.add": "أضف معلومة", "nav.ask": "اسأل الآن",
+    "nav.lang": "English", "nav.langAria": "Switch to English",
+    "hero.eyebrow": "مهرجان ليوا الدولي · 11 ديسمبر – 2 يناير",
+    "hero.t1": "اسأل عن أي شيء.", "hero.t2a": "واكتشف ", "hero.t2b": "المحلي", "hero.t2c": ".",
+    "hero.lead": "دليلك المجاني لمزارع الظفرة ومقاهيها ومحلاتها وكنوزها المخفية. كل سؤال تسأله يساعد أهل المنطقة يعرفون وش يحتاج الزوار.",
+    "hero.start": "💬 ابدأ بالسؤال", "hero.list": "🏪 سجّل مشروعك", "hero.share": "📤 شارك",
+    "stat.vl": "زائر للمهرجان العام الماضي", "stat.f": "مجاني", "stat.fl": "بدون تطبيق أو تسجيل", "stat.ll": "اسأل بالعربي أو الإنجليزي",
+    "chat.status": "● متصل · إجابات محلية فقط", "chat.ph": "اسأل بالعربي أو English…", "chat.inputLabel": "سؤالك", "chat.send": "إرسال",
+    "chat.welcome": "أهلاً وسهلاً! 👋 أنا اسأل ليوا. اسألني وين تاكل، وين تشتري تمر، وين تعبّي بنزين، وين أقرب طبيب، أو وش الفعاليات في المهرجان.\n\nHi! Ask me anything about Al Dhafra.",
+    "chat.typing": "اسأل ليوا يكتب", "chat.helpful": "مفيد؟", "chat.thanks": "شكراً على رأيك!",
+    "mode.demo": "تجريبي", "mode.live": "مباشر", "mode.offline": "غير متصل", "mode.connecting": "جاري الاتصال…",
+    "chip.near": "📍 قريب مني", "chip.nearOn": "📍 قريب مني ✓", "chip.dates": "🌴 تمور طازجة", "chip.breakfast": "☕ فطور", "chip.fuel": "⛽ بنزين", "chip.events": "🎉 وش الفعاليات اليوم؟",
+    "q.near": "وش القريب مني؟", "q.dates": "وين أشتري تمر ليوا الطازج؟", "q.breakfast": "وين ألقى فطور أو قهوة قريب؟",
+    "q.fuel": "وين أقرب محطة بنزين؟", "q.events": "وش الفعاليات في المهرجان اليوم؟", "q.food": "وين آكل أو أشرب قهوة قريب؟",
+    "q.camping": "وين أشتري حطب وأغراض تخييم؟", "q.heritage": "وش الحصون والأماكن التراثية اللي أقدر أزورها في ليوا؟",
+    "q.stay": "وين أقدر أبات قريب من ليوا؟", "q.health": "وين أقرب مستشفى؟",
+    "how.k": "كيف يعمل", "how.t": "ثلاث خطوات وتوصل للمحلي.", "how.s": "بدون تحميل وبدون حسابات. اسأل مثل ما تسأل صديق من ليوا.",
+    "how.1t": "اسأل", "how.1p": "اكتب سؤالك بالعربي أو الإنجليزي، أو امسح رمز QR الخاص باسأل ليوا في محل أو مقهى محلي.",
+    "how.2t": "اكتشف", "how.2p": "احصل على أماكن محلية حقيقية من دليلنا. كل إدراج يوضح مصدر معلوماته، بدون إجابات مختلقة.",
+    "how.3t": "انطلق", "how.3p": "اتصل أو راسل على واتساب أو افتح الاتجاهات بضغطة وحدة. وفلوسك تبقى في الظفرة.",
+    "ex.k": "استكشف الظفرة", "ex.t": "أكثر من مجرد طعس.",
+    "ex.s": "تل مرعب مجرد البداية. ليوا والمزيرعة ومدينة زايد مليانة مزارع وأكل وتراث ما يوصله أغلب الزوار.",
+    "cat.dates": "التمور والمزارع", "cat.datesP": "من واحة ليوا مباشرة", "cat.food": "الأكل والمقاهي", "cat.foodP": "نكهات إماراتية بأيادٍ محلية",
+    "cat.camping": "مستلزمات التخييم", "cat.campingP": "حطب، ثلج، معدات", "cat.fuel": "البنزين والسيارة", "cat.fuelP": "بعد التطعيس",
+    "cat.heritage": "التراث والحصون", "cat.heritageP": "حصون وحرف وحكايات", "cat.events": "وش الفعاليات", "cat.eventsP": "جدول المهرجان",
+    "cat.stay": "الإقامة", "cat.stayP": "فنادق ومنتجعات صحراوية", "cat.health": "الصحة والطوارئ", "cat.healthP": "مستشفيات وأرقام مهمة",
+    "board.k": "لوحة الفرص", "board.t": "كل سؤال بدون جواب هو مشروع ينتظر من يبدأه.",
+    "board.s": "إذا ما لقى اسأل ليوا طلب الزائر، ما ننساه. نعدّه ونرتّبه ونعرضه للجميع، عشان شباب وعائلات الظفرة يعرفون بالضبط وش المشروع الجاي.",
+    "board.card": "🔥 أشياء طلبها الزوار وما لقوها", "board.live": "تتحدث مباشرة خلال المهرجان",
+    "board.offer": "أقدر أوفّرها", "board.req": "طلب",
+    "board.noteDemo": "بيانات توضيحية فقط. الأرقام الحقيقية تظهر بعد ربط اسأل ليوا.",
+    "board.noteLive": "مباشرة من أسئلة الزوار الحقيقية خلال آخر {days} يوم. يظهر الطلب إذا سأل عنه {min} زوار أو أكثر.",
+    "board.empty": "ما فيه طلبات ناقصة للحين. اسأل عن شي ما نعرفه، وبيظهر هنا إذا سأل عنه غيرك بعد.",
+    "board.loading": "جاري تحميل البيانات المباشرة…",
+    "impact.k": "التجربة المباشرة", "impact.t": "إثبات، مو وعود.",
+    "impact.s": "أرقام حقيقية من تجربة اسأل ليوا منذ {since}، تتحدث مباشرة.",
+    "impact.demo": "الأرقام المباشرة تظهر هنا بعد ربط النظام.",
+    "impact.q": "سؤال", "impact.v": "زائر استفاد", "impact.c": "اتصال وواتساب واتجاهات لأماكن محلية",
+    "impact.p": "مكان في الدليل", "impact.o": "أكدها أصحابها", "impact.h": "وجدوا الإجابة مفيدة",
+    "mission.k": "رسالتنا",
+    "mission.q": "أن تبقى قيمة كل زيارة في الظفرة، بربط الزوار بأهل المنطقة، وتحويل احتياجات الزوار إلى فرص محلية جديدة.",
+    "val.1t": "المحلي أولاً", "val.1p": "المشاريع العائلية والمحلية أولاً، والسلاسل فقط إذا ما فيه بديل محلي.",
+    "val.2t": "إجابات صادقة", "val.2p": "كل إدراج يوضح مصدره. وإذا ما نعرف، نقول ما نعرف.",
+    "val.3t": "للجميع", "val.3p": "مجاني، بدون تطبيق، بالعربي والإنجليزي.",
+    "val.4t": "الخصوصية", "val.4p": "بدون تسجيل وبدون أسماء. الأسئلة تُحفظ بدون هوية.",
+    "val.5t": "بيانات مشتركة", "val.5p": "طلبات الزوار تُنشر لكل المجتمع.",
+    "add.k": "ساعد اسأل ليوا", "add.t": "تعرف شي ما نعرفه؟",
+    "add.s": "أضف مكان، صحّح معلومة، أو اترك نصيحة. متطوع يراجع كل مشاركة قبل نشرها.",
+    "add.newT": "➕ أضف مكان", "add.newP": "مزارع، مطابخ منزلية، محلات، مرشدين: أي شي يحتاجه الزوار.",
+    "add.fixT": "✏️ صحّح معلومة", "add.fixP": "رقم غلط؟ مسكّر؟ أوقات جديدة؟ قول لنا.",
+    "add.revT": "⭐ قيّم مكان", "add.revP": "شارك نصيحة تفيد الزائر الجاي.",
+    "biz.t": "عندك مشروع في الظفرة؟",
+    "biz.p": "سجّل مجاناً وخل الزوار يوصلون لك. مزارع، مقاهي، محلات، مشاريع منزلية: إذا تخدم الزوار، مكانك في اسأل ليوا.",
+    "biz.btn": "📲 سجّل مشروعي", "biz.wa": "💬 أو راسلنا واتساب",
+    "foot.1": "صُمم لهاكاثون تطوير، النسخة الثانية، المسار الثاني: المجتمع.",
+    "foot.2": "الإجابات من دليل أماكن محلية فقط، وكل إدراج يوضح مصدر معلوماته. اتصل قبل ما تروح إذا الوقت مهم.",
+    "foot.privacy": "الخصوصية: ما نطلب اسمك أبداً. الأسئلة تُحفظ بدون هوية مع رقم عشوائي لعدّ الزوار. موقعك يُستخدم فقط لترتيب النتائج ولا يُحفظ.",
+    "foot.src": "رقم الزوار:", "foot.report": "بلّغ عن مشكلة",
+    "card.call": "📞", "card.wa": "💬 واتساب", "card.dir": "📍 الاتجاهات", "card.web": "🌐 الموقع", "card.review": "⭐ قيّم", "card.fix": "✏️ صحّح",
+    "card.km": "حوالي {km} كم", "card.rating": "★ {avg} ({count})",
+    "badge.owner_confirmed": "✅ مؤكد من صاحبه", "badge.public_listing": "من مصادر عامة", "badge.official": "🏛️ معلومة رسمية",
+    "badge.community": "👥 أضافه الزوار وتمت مراجعته", "badge.demo": "تجريبي",
+    "tag.camp": "يوصّل للمخيم", "tag.only": "فقط في اسأل ليوا", "tag.chain": "سلسلة",
+    "wa.text": "مرحبا، لقيتكم عن طريق اسأل ليوا 🐪",
+    "m.newT": "أضف مكان", "m.fixT": "صحّح معلومة", "m.revT": "قيّم مكان",
+    "m.tabNew": "➕ مكان جديد", "m.tabFix": "✏️ تصحيح", "m.tabRev": "⭐ تقييم",
+    "m.intro": "متطوع يراجع كل مشاركة قبل نشرها.",
+    "m.place": "أي مكان؟ *", "m.placePick": "اختر مكان…",
+    "m.name": "اسم المكان *", "m.type": "النوع", "m.area": "المنطقة",
+    "m.desc": "وش يقدمون؟ *", "m.descPh": "مثال: تمر طازج وعلب هدايا، ويوصلون للمخيمات في تل مرعب",
+    "m.wrong": "وش الغلط؟ *", "m.wrongPh": "مثال: الرقم ما يشتغل، صاروا يفتحون الساعة 5 العصر",
+    "m.phone": "رقم الهاتف", "m.newPhone": "رقم جديد (اختياري)", "m.wa": "واتساب (إذا مختلف)",
+    "m.maps": "رابط خرائط جوجل (اختياري)", "m.mapsHint": "في خرائط جوجل: مشاركة ‹ نسخ الرابط.",
+    "m.hours": "أوقات العمل (اختياري)", "m.hoursPh": "مثال: 4 العصر – 12 الليل",
+    "m.closed": "المكان مسكّر نهائياً", "m.owner": "هذا مشروعي",
+    "m.rating": "تقييمك *", "m.review": "نصيحتك أو رأيك *", "m.reviewPh": "مثال: الكرك عندهم ممتاز، ويبيعون حطب بعد",
+    "m.contact": "وسيلة تواصل معك (اختياري وخاص)", "m.contactHint": "رقم أو إيميل للتأكيد فقط، وما يُنشر أبداً.",
+    "m.send": "أرسل للمراجعة", "m.cancel": "إلغاء", "m.close": "إغلاق", "m.sending": "جاري الإرسال…",
+    "m.ok": "شكراً لك! 🙏 متطوع بيراجعها قبل النشر.",
+    "m.demo": "وضع تجريبي: ما تم إرسال شي. بعد ربط النظام، تروح المشاركة لجدول المراجعة.",
+    "m.err.required": "عبّ الحقول اللي عليها *.", "m.err.rating": "اختر التقييم.", "m.err.place": "اختر المكان.",
+    "m.err.net": "ما قدرنا نرسل. تأكد من الاتصال وجرب مرة ثانية.", "m.err.too_many": "أرسلت مشاركات كثيرة. جرّب بعد شوي.",
+    "m.err.generic": "صار خطأ. جرّب مرة ثانية.",
+    "toast.locOn": "📍 الموقع شغال: برتب الأماكن حسب القرب.", "toast.locOff": "تم إيقاف الموقع.",
+    "toast.locFail": "ما قدرت أعرف موقعك. تقدر تكتب المنطقة، مثل \"قريب من مرعب\".",
+    "toast.copied": "تم نسخ الرابط!", "share.text": "اسأل ليوا: دليل محلي مجاني لليوا والظفرة، بالعربي والإنجليزي 🐪"
+  }
+};
+var TYPES = ["Food & cafés", "Home kitchen", "Dates & farms", "Camping supplies", "Car care", "Crafts & gifts", "Experiences & tours", "Places to stay", "Other"];
+var TYPE_AR = { "Stay": "إقامة", "Places to stay": "إقامة", "Food & cafés": "أكل ومقاهي", "Home kitchen": "مطبخ منزلي", "Dates & farms": "تمور ومزارع",
+  "Groceries": "بقالة", "Fuel & car care": "وقود وسيارات", "Car care": "خدمات السيارات", "Health & emergency": "صحة وطوارئ", "Heritage & sights": "تراث ومعالم",
+  "Festival": "المهرجان", "Experiences": "تجارب", "Experiences & tours": "تجارب وجولات", "Camping supplies": "مستلزمات تخييم", "Crafts & gifts": "حرف وهدايا", "Other": "أخرى" };
+var AREAS = [["Mezaira'a", "المزيرعة"], ["Tal Moreeb", "تل مرعب"], ["Liwa Oasis", "واحة ليوا"], ["Hameem", "حميم"], ["Madinat Zayed", "مدينة زايد"],
+  ["Ghayathi", "غياثي"], ["Ruwais", "الرويس"], ["Other", "أخرى"]];
+var AREA_AR = [["Madinat Zayed", "مدينة زايد"], ["Zayed City", "مدينة زايد"], ["Mezaira'a", "المزيرعة"], ["Tal Moreeb", "تل مرعب"],
+  ["Liwa Oasis", "واحة ليوا"], ["Liwa desert", "صحراء ليوا"], ["Hameem", "حميم"], ["All UAE", "كل الإمارات"], ["Liwa", "ليوا"]];
+var DEMO_BOARD = [
+  { en: "⛺ Camping gear rental near Tal Moreeb", ar: "⛺ تأجير معدات التخييم قرب تل مرعب", count: 47 },
+  { en: "🌙 Late-night food near the dune", ar: "🌙 أكل آخر الليل قرب الطعس", count: 39 },
+  { en: "🚿 Car wash after dune driving", ar: "🚿 غسيل سيارات بعد التطعيس", count: 28 },
+  { en: "🧭 Guided desert walks", ar: "🧭 جولات مشي مع مرشد", count: 21 }
+];
+
+/* ---------- small helpers ---------- */
+var LIVE = /^https?:\/\//i.test(String(API_URL).trim());
+API_URL = String(API_URL).trim();
+function $(s) { return document.querySelector(s); }
+function $all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) {
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === "text") e.textContent = v;
+    else if (k === "class") e.className = v;
+    else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  });
+  (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+var store = {
+  get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+};
+function sessionGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+function sessionSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+function randomId() {
+  var s = "";
+  try {
+    var a = new Uint8Array(12);
+    window.crypto.getRandomValues(a);
+    for (var i = 0; i < a.length; i++) s += ("0" + a[i].toString(16)).slice(-2);
+  } catch (e) { s = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
+  return "w" + s;
+}
+function todayDubai() {
+  try {
+    var p = {};
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", year: "numeric", month: "2-digit", day: "2-digit" })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    if (p.year && p.month && p.day) return p.year + "-" + p.month + "-" + p.day;
+  } catch (e) {}
+  var d = new Date();
+  return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+}
+
+/* ---------- state ---------- */
+var params = {};
+try { new URLSearchParams(window.location.search).forEach(function (v, k) { params[k] = v; }); } catch (e) {}
+var from = /^[\w-]{1,40}$/.test(params.from || "") ? params.from : (sessionGet("al_from") || "");
+if (from) sessionSet("al_from", from);
+var state = {
+  lang: store.get("al_lang") || ((navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en"),
+  sid: store.get("al_sid") || randomId(),
+  history: [], loc: null, chatted: false,
+  directory: SNAPSHOT.directory, events: SNAPSHOT.events, board: null, stats: null,
+  backend: { status: LIVE ? "connecting" : "demo", version: "", error: "", lastMs: 0 },
+  queue: Promise.resolve(), modalKind: "new_place", modalOpenedAt: 0, rating: 0, sending: false
+};
+store.set("al_sid", state.sid);
+if (state.lang !== "ar") state.lang = "en";
+
+function t(key, vars) {
+  var s = (I18N[state.lang] && I18N[state.lang][key]);
+  if (s === undefined) s = I18N.en[key];
+  if (s === undefined) s = key;
+  if (vars) Object.keys(vars).forEach(function (k) { s = s.split("{" + k + "}").join(String(vars[k])); });
+  return s;
+}
+
+/* ---------- network ---------- */
+function fetchJSON(url, opt, ms) {
+  return new Promise(function (resolve, reject) {
+    var done = false, ctrl = null;
+    try { ctrl = new AbortController(); opt.signal = ctrl.signal; } catch (e) { ctrl = null; }
+    opt.credentials = "omit";
+    opt.redirect = "follow";
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      try { if (ctrl) ctrl.abort(); } catch (e) {}
+      reject(new Error("timeout"));
+    }, ms || 30000);
+    var t0 = Date.now();
+    fetch(url, opt).then(function (r) { return r.text(); }).then(function (text) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      state.backend.lastMs = Date.now() - t0;
+      var data = null;
+      try { data = JSON.parse(text); } catch (e) {}
+      if (!data || typeof data !== "object") {
+        var err = new Error(/<html|<!doctype/i.test(text) ? "html_instead_of_json" : "bad_json");
+        err.body = String(text).slice(0, 200);
+        reject(err);
+        return;
+      }
+      resolve(data);
+    }, function (e) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      reject(e);
+    });
+  });
+}
+function apiGet(q, ms) {
+  var qs = Object.keys(q).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(q[k]); }).join("&");
+  return fetchJSON(API_URL + (API_URL.indexOf("?") >= 0 ? "&" : "?") + qs, { method: "GET" }, ms);
+}
+function apiPost(body, ms) {
+  return fetchJSON(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }, ms);
+}
+function beacon(body) {
+  if (!LIVE) return;
+  var data = JSON.stringify(body);
+  try {
+    if (navigator.sendBeacon && navigator.sendBeacon(API_URL, new Blob([data], { type: "text/plain;charset=UTF-8" }))) return;
+  } catch (e) {}
+  try { fetch(API_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: data }); } catch (e2) {}
+}
+function explain(err) {
+  var m = String(err && err.message || err);
+  if (m === "html_instead_of_json") return "The backend sent a web page instead of data. Check the deployment: Web app, Execute as Me, Who has access: Anyone, and that API_URL ends with /exec.";
+  if (m === "timeout") return "The backend took too long to answer.";
+  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Network error (offline, blocked, or wrong API_URL).";
+  return m;
+}
+
+/* ---------- language ---------- */
+function applyLang() {
+  var html = document.documentElement;
+  html.lang = state.lang;
+  html.dir = state.lang === "ar" ? "rtl" : "ltr";
+  $all("[data-i18n]").forEach(function (e) { e.textContent = t(e.getAttribute("data-i18n")); });
+  var lb = $("#langBtn");
+  lb.textContent = t("nav.lang");
+  lb.setAttribute("lang", state.lang === "ar" ? "en" : "ar");
+  lb.setAttribute("aria-label", t("nav.langAria"));
+  $("#q").placeholder = t("chat.ph");
+  $("#send").setAttribute("aria-label", t("chat.send"));
+  var w = $("#welcome");
+  if (w && !state.chatted) w.textContent = t("chat.welcome");
+  renderChips();
+  renderBadge();
+  renderBoard();
+  renderImpact();
+  renderModalText();
+  store.set("al_lang", state.lang);
+}
+
+/* ---------- chat ---------- */
+var msgs = $("#msgs"), input = $("#q");
+function scrollToEl(node) {
+  var top = node.offsetTop - 8;
+  msgs.scrollTop = top > msgs.scrollHeight - msgs.clientHeight ? msgs.scrollHeight : top;
+}
+function addMsg(text, who) {
+  var d = el("div", { "class": "msg " + who, dir: "auto", text: text });
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+function localizeArea(a) {
+  if (state.lang !== "ar") return a;
+  var out = String(a || "");
+  AREA_AR.forEach(function (p) { out = out.split(p[0]).join(p[1]); });
+  return out;
+}
+function addBiz(b, qid) {
+  var ar = state.lang === "ar";
+  var name = ar && b.name_ar ? b.name_ar : b.name;
+  var top = el("div", { "class": "biz-top" }, [
+    el("b", { text: name, dir: "auto" }),
+    el("span", { "class": "badge v-" + b.verification, text: t("badge." + b.verification) })
+  ]);
+  var metaParts = [ar && TYPE_AR[b.type] ? TYPE_AR[b.type] : b.type, localizeArea(b.area)].filter(Boolean);
+  if (typeof b.km === "number") metaParts.push(t("card.km", { km: b.km < 10 ? b.km.toFixed(1) : Math.round(b.km) }));
+  var kids = [top, el("div", { "class": "meta", dir: "auto", text: metaParts.join(" · ") })];
+  if (b.description) kids.push(el("div", { "class": "meta", dir: "auto", text: b.description }));
+  if (b.hours) kids.push(el("div", { "class": "meta", dir: "auto", text: "🕒 " + b.hours }));
+  var tags = [];
+  if (b.delivers_to_camp) tags.push(t("tag.camp"));
+  if (b.only_on_ask_liwa) tags.push(t("tag.only"));
+  if (tags.length) kids.push(el("div", { "class": "tags", text: tags.join(" · ") }));
+  if (b.rating && b.rating.count) {
+    var tip = b.rating.tips && b.rating.tips[0] ? " · “" + b.rating.tips[0].text + "”" : "";
+    kids.push(el("div", { "class": "rating", dir: "auto", text: t("card.rating", { avg: b.rating.avg, count: b.rating.count }) + tip }));
+  }
+  var acts = el("div", { "class": "acts" });
+  var track = function (type) { return function () { beacon({ action: "click", id: b.id, type: type, sid: state.sid, qid: qid || "", from: from }); }; };
+  if (b.tel) {
+    acts.appendChild(el("a", { href: "tel:" + b.tel, onclick: track("call") }, [t("card.call") + " ", el("span", { "class": "ltr", dir: "ltr", text: b.phone || b.tel })]));
+  }
+  if (b.wa) acts.appendChild(el("a", { href: "https://wa.me/" + b.wa + "?text=" + encodeURIComponent(t("wa.text")), target: "_blank", rel: "noopener", onclick: track("whatsapp"), text: t("card.wa") }));
+  var maps = alSafeUrl_(b.maps) || alMapsUrl_(b);
+  if (maps) acts.appendChild(el("a", { href: maps, target: "_blank", rel: "noopener", onclick: track("directions"), text: t("card.dir") }));
+  var web = alSafeUrl_(b.website);
+  if (web) acts.appendChild(el("a", { href: web, target: "_blank", rel: "noopener", onclick: track("website"), text: t("card.web") }));
+  if (acts.children.length) kids.push(acts);
+  if (b.verification !== "demo" && b.id !== "H00") {
+    kids.push(el("div", { "class": "acts minor" }, [
+      el("button", { type: "button", text: t("card.review"), onclick: function () { openModal("review", { place: b.id }); } }),
+      el("button", { type: "button", text: t("card.fix"), onclick: function () { openModal("correction", { place: b.id }); } })
+    ]));
+  }
+  var card = el("div", { "class": "biz", dir: "auto" }, kids);
+  msgs.appendChild(card);
+  return card;
+}
+function addFeedback(qid) {
+  var row = el("div", { "class": "fb" });
+  var send = function (yes) {
+    return function () {
+      Array.prototype.forEach.call(row.querySelectorAll("button"), function (b) { b.disabled = true; });
+      beacon({ action: "feedback", qid: qid, helpful: yes, sid: state.sid });
+      row.textContent = t("chat.thanks");
+    };
+  };
+  row.appendChild(el("span", { text: t("chat.helpful") }));
+  row.appendChild(el("button", { type: "button", "aria-label": "Yes", text: "👍", onclick: send(true) }));
+  row.appendChild(el("button", { type: "button", "aria-label": "No", text: "👎", onclick: send(false) }));
+  msgs.appendChild(row);
+}
+function showTyping() {
+  var d = el("div", { "class": "typing", "aria-label": t("chat.typing") }, [t("chat.typing") + " ", el("i"), el("i"), el("i")]);
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+function render(res) {
+  var bubble = addMsg(res.answer, "bot");
+  (res.businesses || []).forEach(function (b) { addBiz(b, res.qid); });
+  if (res.qid && LIVE) addFeedback(res.qid);
+  scrollToEl(bubble);
+  state.history.push({ role: "user", text: res.question }, { role: "bot", text: res.answer });
+  state.history = state.history.slice(-6);
+}
+function localAnswer(q, prefix) {
+  var lang = alLangOf_(q, state.lang);
+  var r = alFallbackReply_(q, lang, state.directory, state.events, state.loc, state.history, todayDubai());
+  var byId = {};
+  state.directory.forEach(function (b) { byId[b.id] = b; });
+  var list = r.ids.map(function (id) {
+    var b = byId[id];
+    if (!b) return null;
+    var c = {};
+    Object.keys(b).forEach(function (k) { c[k] = b[k]; });
+    var km = state.loc ? alKmTo_(b, state.loc) : null;
+    c.km = km == null ? null : Math.round(km * 10) / 10;
+    return c;
+  }).filter(Boolean);
+  var text = r.reply;
+  if (prefix) text = prefix + "\n\n" + text;
+  return { question: q, answer: text, businesses: list, qid: "" };
+}
+function runQuestion(q) {
+  var typing = showTyping();
+  var lang = alLangOf_(q, state.lang);
+  var T = AL_TEXT[lang];
+  var finish = function (res) { typing.remove(); res.question = q; render(res); };
+  if (!LIVE) {
+    return new Promise(function (resolve) {
+      setTimeout(function () { finish(localAnswer(q, "")); resolve(); }, 450);
+    });
+  }
+  var body = { action: "chat", question: q, history: state.history, lang: state.lang, sid: state.sid, from: from };
+  if (state.loc) body.loc = state.loc;
+  return apiPost(body, 35000).then(function (data) {
+    if (!data.ok) throw new Error(data.error || "backend_error");
+    state.backend.status = "live";
+    state.backend.version = data.version || state.backend.version;
+    renderBadge();
+    finish({ answer: data.answer || T.error, businesses: Array.isArray(data.businesses) ? data.businesses : [], qid: data.qid || "" });
+  }).catch(function (err) {
+    state.backend.error = explain(err);
+    state.backend.status = "offline";
+    renderBadge();
+    updateDebug();
+    finish(localAnswer(q, String(err && err.message) === "timeout" ? T.timeout + " " + T.offline : T.offline));
+  });
+}
+function ask(q) {
+  q = String(q || "").replace(/\s+/g, " ").trim().slice(0, 500);
+  if (!q) return;
+  state.chatted = true;
+  addMsg(q, "user");
+  state.queue = state.queue.then(function () { return runQuestion(q); }).catch(function () {});
+}
+function send() {
+  var q = input.value;
+  if (!q.trim()) { input.focus(); return; }
+  input.value = "";
+  ask(q);
+}
+function renderChips() {
+  var box = $("#chips");
+  box.textContent = "";
+  box.appendChild(el("button", { type: "button", "class": state.loc ? "on" : "", "aria-pressed": state.loc ? "true" : "false",
+    text: t(state.loc ? "chip.nearOn" : "chip.near"), onclick: toggleLocation }));
+  [["chip.dates", "q.dates"], ["chip.breakfast", "q.breakfast"], ["chip.fuel", "q.fuel"], ["chip.events", "q.events"]].forEach(function (c) {
+    box.appendChild(el("button", { type: "button", text: t(c[0]), onclick: function () { ask(t(c[1])); } }));
+  });
+}
+function toggleLocation() {
+  if (state.loc) { state.loc = null; renderChips(); toast(t("toast.locOff")); return; }
+  if (!navigator.geolocation) { toast(t("toast.locFail")); return; }
+  navigator.geolocation.getCurrentPosition(function (p) {
+    state.loc = { lat: Math.round(p.coords.latitude * 1000) / 1000, lng: Math.round(p.coords.longitude * 1000) / 1000 };
+    renderChips();
+    toast(t("toast.locOn"));
+    ask(t("q.near"));
+  }, function () { toast(t("toast.locFail")); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+}
+function renderBadge() {
+  var b = $("#modeBadge"), s = state.backend.status;
+  b.className = "mode-badge" + (s === "live" ? " live" : s === "offline" ? " offline" : "");
+  b.textContent = t("mode." + s);
+  b.title = state.backend.error || "";
+}
+
+/* ---------- board and impact ---------- */
+function renderBoard() {
+  var box = $("#boardRows"), note = $("#boardNote");
+  box.textContent = "";
+  var items = [];
+  if (!LIVE) { items = DEMO_BOARD; note.textContent = t("board.noteDemo"); }
+  else if (!state.board) { note.textContent = state.backend.status === "offline" ? state.backend.error : t("board.loading"); }
+  else {
+    items = state.board.items || [];
+    note.textContent = t("board.noteLive", { days: state.board.days, min: state.board.min });
+    if (!items.length) box.appendChild(el("p", { "class": "empty", text: t("board.empty") }));
+  }
+  var max = 1;
+  items.forEach(function (i) { max = Math.max(max, Number(i.count) || 0); });
+  items.forEach(function (i) {
+    var label = state.lang === "ar" ? (i.ar || i.en) : (i.en || i.ar);
+    var pct = Math.max(4, Math.round(100 * (Number(i.count) || 0) / max));
+    box.appendChild(el("div", { "class": "row" }, [
+      el("div", { "class": "lbl" }, [el("span", { text: label, dir: "auto" }), el("b", { text: String(i.count), title: t("board.req") })]),
+      el("div", { "class": "bar" }, [el("i", { style: "width:" + pct + "%" })]),
+      el("button", { type: "button", "class": "offer", text: t("board.offer"), onclick: function () { openModal("new_place", { desc: label.replace(/^[^\w؀-ۿ]+/, ""), owner: true }); } })
+    ]));
+  });
+}
+function renderImpact() {
+  var box = $("#kpis"), s = state.stats;
+  box.textContent = "";
+  $("#impactSub").textContent = s ? t("impact.s", { since: alFmtDate_(s.since, state.lang) }) : t("impact.demo");
+  var dash = "—";
+  var v = function (n) { return s && n !== null && n !== undefined ? String(n) : dash; };
+  [[v(s && s.questions), "impact.q"], [v(s && s.visitors), "impact.v"], [v(s && s.local_clicks), "impact.c"],
+   [v(s && s.places), "impact.p"], [v(s && s.confirmed), "impact.o"], [s && s.helpful_pct != null ? s.helpful_pct + "%" : dash, "impact.h"]]
+    .forEach(function (k) { box.appendChild(el("div", { "class": "kpi" }, [el("b", { text: k[0] }), el("span", { text: t(k[1]) })])); });
+}
+
+/* ---------- contribute modal ---------- */
+var modalBg = $("#modalBg"), form = $("#mForm"), lastFocus = null;
+function fillSelect(sel, options, keep) {
+  var cur = keep ? sel.value : "";
+  sel.textContent = "";
+  options.forEach(function (o) { sel.appendChild(el("option", { value: o[0], text: o[1] })); });
+  if (cur) sel.value = cur;
+}
+function renderModalText() {
+  var ar = state.lang === "ar";
+  var places = state.directory.filter(function (b) { return b.id !== "H00"; })
+    .map(function (b) { return [b.id, (ar && b.name_ar ? b.name_ar : b.name)]; })
+    .sort(function (a, b) { return a[1].localeCompare(b[1], state.lang); });
+  fillSelect($("#fPlace"), [["", t("m.placePick")]].concat(places), true);
+  fillSelect($("#fType"), TYPES.map(function (x) { return [x, ar ? (TYPE_AR[x] || x) : x]; }), true);
+  fillSelect($("#fArea"), AREAS.map(function (x) { return [x[0], ar ? x[1] : x[0]]; }), true);
+  var k = state.modalKind;
+  $("#mTitle").textContent = t(k === "review" ? "m.revT" : k === "correction" ? "m.fixT" : "m.newT");
+  $("#fDescLabel").textContent = t(k === "correction" ? "m.wrong" : "m.desc");
+  $("#fDesc").placeholder = t(k === "correction" ? "m.wrongPh" : "m.descPh");
+  $("#fPhoneLabel").textContent = t(k === "correction" ? "m.newPhone" : "m.phone");
+  $("#fHours").placeholder = t("m.hoursPh");
+  $("#fReview").placeholder = t("m.reviewPh");
+  $("#fMaps").placeholder = "https://maps.app.goo.gl/…";
+  $("#fPhone").placeholder = "05x xxx xxxx";
+  var stars = $("#fStars");
+  stars.textContent = "";
+  for (var i = 1; i <= 5; i++) {
+    (function (n) {
+      stars.appendChild(el("button", { type: "button", "class": n <= state.rating ? "on" : "", "aria-label": n + " / 5", "aria-pressed": n === state.rating ? "true" : "false",
+        text: "★", onclick: function () { state.rating = n; renderModalText(); } }));
+    })(i);
+  }
+  $all("#modalBg [role=tab]").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-kind") === k ? "true" : "false"); });
+  $all("#mForm [data-for]").forEach(function (box) { box.hidden = box.getAttribute("data-for").split(" ").indexOf(k) < 0; });
+}
+function setKind(k) { state.modalKind = k; setMsg("", ""); renderModalText(); }
+function setMsg(text, cls) { var m = $("#fMsg"); m.textContent = text; m.className = "form-msg" + (cls ? " " + cls : ""); }
+function openModal(kind, pre) {
+  pre = pre || {};
+  lastFocus = document.activeElement;
+  form.reset();
+  state.rating = 0;
+  state.sending = false;
+  $("#mSend").hidden = false;
+  $("#mSend").disabled = false;
+  $("#mCancel").textContent = t("m.cancel");
+  setKind(kind || "new_place");
+  if (pre.place) $("#fPlace").value = pre.place;
+  if (pre.desc) $("#fDesc").value = pre.desc;
+  if (pre.owner) $("#fOwner").checked = true;
+  modalBg.classList.add("open");
+  state.modalOpenedAt = Date.now();
+  setTimeout(function () {
+    if (modalBg.contains(document.activeElement)) return; /* the visitor already picked a field: don't move them */
+    var first = kind === "new_place" ? $("#fName") : (pre.place ? (kind === "review" ? $("#fStars button") : $("#fDesc")) : $("#fPlace"));
+    if (first) first.focus();
+  }, 30);
+}
+function closeModal() {
+  modalBg.classList.remove("open");
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+}
+function val(id) { return String($(id).value || "").trim(); }
+function submitModal(ev) {
+  ev.preventDefault();
+  if (state.sending) return;
+  var k = state.modalKind;
+  var body = { action: "submit", kind: k, sid: state.sid, lang: state.lang, hp: form.querySelector(".hp").value,
+    elapsed: Date.now() - state.modalOpenedAt, contact: val("#fContact"), from: from };
+  if (k === "new_place") {
+    body.name = val("#fName"); body.type = val("#fType"); body.area = val("#fArea"); body.description = val("#fDesc");
+    body.phone = val("#fPhone"); body.whatsapp = val("#fWa"); body.maps = val("#fMaps"); body.hours = val("#fHours");
+    body.is_owner = $("#fOwner").checked;
+    if (body.name.length < 2 || body.description.length < 5) { setMsg(t("m.err.required"), "err"); return; }
+  } else {
+    body.business_id = val("#fPlace");
+    if (!body.business_id) { setMsg(t("m.err.place"), "err"); return; }
+    if (k === "review") {
+      body.rating = state.rating; body.review = val("#fReview");
+      if (!body.rating) { setMsg(t("m.err.rating"), "err"); return; }
+      if (body.review.length < 3) { setMsg(t("m.err.required"), "err"); return; }
+    } else {
+      body.description = val("#fDesc"); body.phone = val("#fPhone"); body.whatsapp = val("#fWa");
+      body.maps = val("#fMaps"); body.hours = val("#fHours"); body.closed = $("#fClosed").checked;
+      if (body.description.length < 3 && !body.closed) { setMsg(t("m.err.required"), "err"); return; }
+    }
+  }
+  var done = function (text) {
+    setMsg(text, "ok");
+    $("#mSend").hidden = true;
+    $("#mCancel").textContent = t("m.close");
+  };
+  if (!LIVE) { done(t("m.demo")); return; }
+  state.sending = true;
+  $("#mSend").disabled = true;
+  setMsg(t("m.sending"), "");
+  apiPost(body, 25000).then(function (r) {
+    state.sending = false;
+    $("#mSend").disabled = false;
+    if (r && r.ok) { done(t("m.ok")); return; }
+    var code = r && r.error;
+    setMsg(code === "too_many" || code === "busy" ? t("m.err.too_many") :
+      /_required$/.test(code || "") ? t("m.err.required") : code === "unknown_place" ? t("m.err.place") : t("m.err.generic"), "err");
+  }).catch(function () {
+    state.sending = false;
+    $("#mSend").disabled = false;
+    setMsg(t("m.err.net"), "err");
+  });
+}
+
+/* ---------- misc ---------- */
+var toastTimer = null;
+function toast(text) {
+  var tEl = $("#toast");
+  tEl.textContent = text;
+  tEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { tEl.classList.remove("show"); }, 3200);
+}
+function share() {
+  var url = window.location.href.split("#")[0].split("?")[0];
+  var data = { title: t("brand"), text: t("share.text"), url: url };
+  if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+  var copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).catch(function () {}); copied = true; toast(t("toast.copied")); }
+  } catch (e) {}
+  if (!copied) window.open("https://wa.me/?text=" + encodeURIComponent(t("share.text") + " " + url), "_blank", "noopener");
+}
+var debugOn = params.debug === "1";
+function updateDebug() {
+  if (!debugOn) return;
+  var box = $("#debug");
+  if (!box) { box = el("div", { "class": "debug", id: "debug" }); document.body.appendChild(box); }
+  var url = API_URL ? API_URL.replace(/(\/s\/.{6}).*(.{6}\/exec)$/, "$1…$2") : "(empty: demo mode)";
+  var lines = [
+    "Ask Liwa debug  (remove ?debug=1 to hide)",
+    "mode: " + (LIVE ? "LIVE" : "DEMO") + " | backend: " + state.backend.status + (state.backend.version ? " v" + state.backend.version : ""),
+    "API_URL: " + url + (LIVE && !/\/exec$/.test(API_URL) ? "   ⚠️ should end with /exec" : ""),
+    "places loaded: " + state.directory.length + " | events: " + state.events.length + " | last reply: " + state.backend.lastMs + " ms",
+    "visitor id: " + state.sid + (from ? " | from: " + from : ""),
+    "last error: " + (state.backend.error || "none")
+  ];
+  box.textContent = lines.join("\n");
+  box.appendChild(el("br"));
+  box.appendChild(el("button", { type: "button", text: "Copy", onclick: function () { try { navigator.clipboard.writeText(lines.join("\n")).catch(function () {}); } catch (e) {} } }));
+}
+function bootstrap() {
+  if (!LIVE) return;
+  var cached = null;
+  try { cached = JSON.parse(store.get("al_snapshot") || "null"); } catch (e) {}
+  if (cached && Array.isArray(cached.directory) && cached.directory.length) { state.directory = cached.directory; state.events = cached.events || state.events; }
+  apiGet({ action: "bootstrap" }, 25000).then(function (d) {
+    if (!d.ok) throw new Error(d.error || "backend_error");
+    if (Array.isArray(d.directory) && d.directory.length) state.directory = d.directory;
+    if (Array.isArray(d.events)) state.events = d.events;
+    state.board = d.board || null;
+    state.stats = d.stats || null;
+    state.backend.status = "live";
+    state.backend.version = d.version || "";
+    state.backend.error = "";
+    store.set("al_snapshot", JSON.stringify({ directory: state.directory, events: state.events, at: Date.now() }));
+  }).catch(function (err) {
+    state.backend.status = "offline";
+    state.backend.error = explain(err);
+  }).then(function () {
+    renderBadge(); renderBoard(); renderImpact(); renderModalText(); updateDebug();
+  });
+}
+
+/* ---------- wire up ---------- */
+$("#ver").textContent = AL_VERSION;
+msgs.appendChild(el("div", { "class": "msg bot", id: "welcome", dir: "auto", text: "" }));
+$("#send").addEventListener("click", send);
+input.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); send(); }
+});
+$("#langBtn").addEventListener("click", function () { state.lang = state.lang === "ar" ? "en" : "ar"; applyLang(); });
+$("#shareBtn").addEventListener("click", share);
+$all(".cat").forEach(function (c) {
+  c.addEventListener("click", function () {
+    $("#ask").scrollIntoView({ behavior: "smooth", block: "center" });
+    var key = c.getAttribute("data-q");
+    setTimeout(function () { ask(t(key)); }, 350);
+  });
+});
+$all("[data-open]").forEach(function (b) {
+  b.addEventListener("click", function () { openModal(b.getAttribute("data-open"), { owner: b.getAttribute("data-owner") === "1" }); });
+});
+$all("#modalBg [role=tab]").forEach(function (b) { b.addEventListener("click", function () { setKind(b.getAttribute("data-kind")); }); });
+$all('a[href="#ask"]').forEach(function (a) { a.addEventListener("click", function () { setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 450); }); });
+form.addEventListener("submit", submitModal);
+$("#mCancel").addEventListener("click", closeModal);
+modalBg.addEventListener("click", function (e) { if (e.target === modalBg) closeModal(); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modalBg.classList.contains("open")) closeModal(); });
+var wa = String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
+if (wa.length >= 8 && wa.length <= 15) {
+  var waBtn = $("#waBtn");
+  waBtn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hi! I'd like to list my business on Ask Liwa / أبغى أسجل مشروعي في اسأل ليوا");
+  waBtn.hidden = false;
+}
+applyLang();
+bootstrap();
+updateDebug();
+})();
+</script>
+</body>
+</html>
