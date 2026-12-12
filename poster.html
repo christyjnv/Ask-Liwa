@@ -22,7 +22,7 @@
   .tools .url{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#f6f1e6;padding:8px 10px;border-radius:8px;margin-top:10px;word-break:break-all}
   .sheet{width:210mm;min-height:297mm;margin:0 auto 30px;background:linear-gradient(180deg,#141a2e 0%,#1e2742 48%,#6a3f4a 80%,#e2703a 100%);color:#fff;padding:18mm 16mm 14mm;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
   .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:22px}
-  .logo span{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--sunset));display:grid;place-items:center;font-size:24px}
+  .logo img{width:84px;height:84px;display:block;flex:none}
   .ar{font-family:"Noto Kufi Arabic",sans-serif}
   h2{font-family:Fraunces,Georgia,serif;font-size:46px;line-height:1.05;margin-top:12mm}
   h2 em{font-style:normal;color:var(--gold)}
@@ -46,7 +46,7 @@
 </head>
 <body>
 <div class="tools">
-  <h1>🐪 Ask Liwa QR poster</h1>
+  <h1>Ask Liwa QR poster</h1>
   <p>Make a poster for a partner business. Each poster gets its own tracking code, so your Report sheet shows how many visitors each place brought in. Print it (A4), or save it as a PDF and send it on WhatsApp.</p>
   <label for="site">Website address</label>
   <input id="site" dir="ltr">
@@ -59,7 +59,7 @@
 </div>
 
 <div class="sheet" id="sheet">
-  <div class="logo"><span>🐪</span> Ask Liwa · <b class="ar">اسأل ليوا</b></div>
+  <div class="logo"><img src="assets/logo.png" alt="Ask Liwa logo" width="84" height="84"> Ask Liwa · <b class="ar">اسأل ليوا</b></div>
   <h2>Questions about Liwa?<br><em>Just ask.</em></h2>
   <div class="h2ar ar" dir="rtl">عندك سؤال عن ليوا؟ اسأل ليوا!</div>
   <div class="qr" id="qr" role="img" aria-label="QR code"></div>

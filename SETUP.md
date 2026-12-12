@@ -35,7 +35,7 @@ Open <https://sheets.new> and rename it **Ask Liwa Data** (click "Untitled sprea
    - It's "unverified" only because you wrote it yourself. It only touches this Sheet.
 5. Click **🐪 Ask Liwa › 1. Set up sheets** again. You should see **"Setup complete ✅"**.
 
-You now have these tabs: **Directory** (34 real places with sources), **Events** (festival schedule), **Questions**, **Clicks**, **Submissions**, **Reviews** and **Settings**.
+You now have these tabs: **Directory** (34 real places with sources), **Events** (festival schedule), **Questions**, **Clicks**, **Submissions**, **Reviews**, **Tester feedback** (answers from the website's "💬 Tester feedback" form) and **Settings**.
 
 ### 4. Get a free Gemini API key
 1. Open <https://aistudio.google.com/apikey> and sign in with the same Gmail.
@@ -86,7 +86,7 @@ Upload every file and folder in this repo to a **public** GitHub repository, kee
    var API_URL = "https://script.google.com/macros/s/AKfy…/exec";
    ```
 
-4. Optional: on the next line, `var WHATSAPP_NUMBER = "";` can hold your team's WhatsApp, digits only, like `"971501234567"`. Leave it empty to hide that button.
+4. Optional: on the next line, `var WHATSAPP_NUMBER = "";` can hold your team's WhatsApp, digits only, like `"971501234567"`. Leave it empty to hide that button. The same number receives tester feedback when the backend is not connected.
 5. **Commit changes**.
 
 ### 10. Turn on GitHub Pages

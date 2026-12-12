@@ -13,7 +13,9 @@
 <meta property="og:image" content="https://YOUR-USERNAME.github.io/ask-liwa/og-image.png">
 -->
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%AA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
@@ -44,7 +46,7 @@
   nav{position:sticky;top:0;z-index:30;background:rgba(20,26,46,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
   .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;text-decoration:none;font-size:18px;white-space:nowrap}
-  .logo-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--sunset));display:grid;place-items:center;font-size:17px}
+  .logo-mark{width:36px;height:36px;border-radius:50%;background:#fff;display:block;flex:none;box-shadow:0 0 0 2px #ffffff26}
   .nav-right{display:flex;align-items:center;gap:18px}
   nav ul{display:flex;gap:20px;list-style:none;align-items:center}
   nav ul a{color:#d9dcea;text-decoration:none;font-size:14px}
@@ -83,7 +85,7 @@
   /* CHAT */
   .chat{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:0 30px 60px -20px #0008;overflow:hidden;display:flex;flex-direction:column;height:clamp(460px,74vh,580px);scroll-margin-top:76px}
   .chat-head{background:var(--night);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
-  .chat-head .avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--sunset));display:grid;place-items:center;font-size:20px;flex:none}
+  .chat-head .avatar{width:40px;height:40px;border-radius:50%;background:#fff;display:block;flex:none}
   .chat-head b{display:block;font-size:15px}
   .chat-head small{color:#9fe3b9;font-size:12px}
   .mode-badge{margin-inline-start:auto;font-size:11px;background:#ffffff1f;padding:4px 10px;border-radius:999px;color:var(--sand-2);white-space:nowrap}
@@ -175,9 +177,10 @@
   .value .ic{font-size:26px}
   .value h3{font-size:16px;font-family:inherit;font-weight:600;margin:8px 0 4px}
   .value p{font-size:13.5px;color:var(--muted)}
-  .contrib{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-  @media(max-width:800px){.contrib{grid-template-columns:1fr}}
-  .contrib button{background:var(--card);border:1px solid #ecdcbd;border-radius:var(--radius);padding:24px;text-align:start;cursor:pointer;transition:.2s}
+  .contrib{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+  @media(max-width:1000px){.contrib{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.contrib{grid-template-columns:1fr}}
+  .contrib button{background:var(--card);border:1px solid #ecdcbd;border-radius:var(--radius);padding:24px;text-align:start;cursor:pointer;transition:.2s;display:flex;flex-direction:column;justify-content:flex-start;color:var(--ink)}
   .contrib button:hover{border-color:var(--sunset);transform:translateY(-3px)}
   .contrib h3{font-size:19px;margin-bottom:6px}
   .contrib p{color:var(--muted);font-size:14.5px}
@@ -195,7 +198,9 @@
   .modal-bg{position:fixed;inset:0;background:#0b0f1db3;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
   .modal-bg.open{display:flex}
   .modal{background:var(--card);border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px 22px 18px;box-shadow:0 30px 70px -20px #000a}
-  .modal h2{font-size:24px;margin-bottom:4px}
+  .modal{position:relative}
+  .modal h2{font-size:24px;margin-bottom:4px;padding-inline-end:76px}
+  .modal-lang{position:absolute;top:18px;inset-inline-end:18px;border:1px solid #e3cfa9;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
   .modal .intro{color:var(--muted);font-size:14px;margin-bottom:12px}
   .tabs{display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap}
   .tabs button{border:1px solid #e3cfa9;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
@@ -205,8 +210,20 @@
   .field input,.field select,.field textarea{width:100%;border:1px solid #e3cfa9;border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fff}
   .field textarea{min-height:84px;resize:vertical}
   .field .hint{font-size:12px;color:var(--muted);margin-top:3px}
-  .check{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:12px}
-  .check input{width:18px;height:18px}
+  .check{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:12px}
+  .check input{width:18px;height:18px;flex:none;margin-top:1px}
+  .modal fieldset.field{border:0;padding:0;min-width:0}
+  .modal .label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px;padding:0}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+  .checks label{display:flex;align-items:center;gap:8px;font-size:14.5px;min-height:36px;cursor:pointer}
+  .field .checks input{width:18px;height:18px;padding:0;flex:none;accent-color:var(--sunset)}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{border:1px solid #e3cfa9;background:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+  .seg button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+  .tshare{display:grid;gap:10px;margin:4px 0 12px}
+  .tshare .row{display:flex;gap:8px;flex-wrap:wrap}
+  .tshare textarea{width:100%;min-height:150px;border:1px solid #e3cfa9;border-radius:12px;padding:10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#fff;color:var(--ink)}
+  .foot-logo{display:block;width:64px;height:64px;margin-bottom:10px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:480px){.two{grid-template-columns:1fr}}
   .stars-in{display:flex;gap:4px}
@@ -228,7 +245,7 @@
 
 <nav>
   <div class="wrap">
-    <a href="#" class="logo"><span class="logo-mark" aria-hidden="true">🐪</span> <span data-i18n="brand">Ask Liwa</span></a>
+    <a href="#" class="logo"><img class="logo-mark" src="assets/icon-192.png" alt="" width="36" height="36"> <span data-i18n="brand">Ask Liwa</span></a>
     <div class="nav-right">
       <ul>
         <li><a href="#how" data-i18n="nav.how">How it works</a></li>
@@ -265,7 +282,7 @@
 
     <div class="chat" id="ask">
       <div class="chat-head">
-        <div class="avatar" aria-hidden="true">🐪</div>
+        <img class="avatar" src="assets/icon-192.png" alt="" width="40" height="40">
         <div><b data-i18n="brand">Ask Liwa</b><small data-i18n="chat.status">● Online · local answers only</small></div>
         <span class="mode-badge" id="modeBadge">Demo</span>
       </div>
@@ -363,6 +380,7 @@
       <button type="button" data-open="new_place"><h3 data-i18n="add.newT"></h3><p data-i18n="add.newP"></p></button>
       <button type="button" data-open="correction"><h3 data-i18n="add.fixT"></h3><p data-i18n="add.fixP"></p></button>
       <button type="button" data-open="review"><h3 data-i18n="add.revT"></h3><p data-i18n="add.revP"></p></button>
+      <button type="button" data-open="tester"><h3 data-i18n="add.fbT"></h3><p data-i18n="add.fbP"></p></button>
     </div>
   </div>
 </section>
@@ -385,13 +403,14 @@
 <footer>
   <div class="wrap">
     <div>
+      <img class="foot-logo" src="assets/logo.png" alt="Ask Liwa logo" width="64" height="64">
       <b data-i18n="brand">Ask Liwa</b> · <span data-i18n="foot.1">Built for the Tatweer Hackathon Edition 2, Track 2: Community.</span>
       <p data-i18n="foot.2"></p>
       <p data-i18n="foot.privacy"></p>
     </div>
     <div>
       <span data-i18n="foot.src">Visitor figure:</span> <a href="https://tradearabia.com/News/488185" target="_blank" rel="noopener">TradeArabia</a>
-      <p><button type="button" class="lang-btn" data-open="correction" data-i18n="foot.report">Report a problem</button></p>
+      <p><button type="button" class="lang-btn" data-open="correction" data-i18n="foot.report">Report a problem</button> <button type="button" class="lang-btn" data-open="tester" data-i18n="foot.fb">💬 Tester feedback</button></p>
       <p style="opacity:.6">v<span id="ver"></span></p>
     </div>
   </div>
@@ -399,9 +418,11 @@
 
 <div class="modal-bg" id="modalBg">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button type="button" class="modal-lang" id="mLang"></button>
     <h2 id="mTitle"></h2>
-    <p class="intro" data-i18n="m.intro"></p>
-    <div class="tabs" role="tablist">
+    <p class="intro" data-for="new_place correction review" data-i18n="m.intro"></p>
+    <p class="intro" data-for="tester" data-i18n="fb.intro"></p>
+    <div class="tabs" role="tablist" data-for="new_place correction review">
       <button type="button" role="tab" data-kind="new_place" data-i18n="m.tabNew"></button>
       <button type="button" role="tab" data-kind="correction" data-i18n="m.tabFix"></button>
       <button type="button" role="tab" data-kind="review" data-i18n="m.tabRev"></button>
@@ -436,6 +457,18 @@
       <div data-for="review">
         <div class="field"><span class="label" style="display:block;font-size:13.5px;font-weight:600;margin-bottom:4px" data-i18n="m.rating"></span><div class="stars-in" id="fStars"></div></div>
         <div class="field"><label for="fReview" data-i18n="m.review"></label><textarea id="fReview" maxlength="400"></textarea></div>
+      </div>
+      <div data-for="tester">
+        <div class="field"><label for="tName" data-i18n="fb.name"></label><input id="tName" maxlength="60" autocomplete="given-name"></div>
+        <div class="field"><label for="tRole" data-i18n="fb.role"></label><select id="tRole"></select></div>
+        <div class="field"><label for="tRel" data-i18n="fb.rel"></label><textarea id="tRel" maxlength="300" style="min-height:64px"></textarea></div>
+        <fieldset class="field"><legend class="label" data-i18n="fb.tried"></legend><div class="checks" id="tTried"></div></fieldset>
+        <div class="field"><span class="label" data-i18n="fb.ease"></span><div class="stars-in" id="tEase"></div><div class="hint" data-i18n="fb.easeHint"></div></div>
+        <div class="field"><span class="label" data-i18n="fb.use"></span><div class="seg" id="tUse"></div></div>
+        <div class="field"><label for="tGood" data-i18n="fb.good"></label><textarea id="tGood" maxlength="1000"></textarea></div>
+        <div class="field"><label for="tChange" data-i18n="fb.change"></label><textarea id="tChange" maxlength="1000"></textarea></div>
+        <label class="check"><input type="checkbox" id="tPublish"> <span data-i18n="fb.publish"></span></label>
+        <div class="tshare" id="tShare" hidden><textarea id="tText" readonly dir="auto"></textarea><div class="row"><a class="btn btn-dark" id="tWa" target="_blank" rel="noopener" data-i18n="fb.wa"></a><button type="button" class="btn btn-ghost" style="color:var(--ink);border-color:#d9c8a6" id="tCopy" data-i18n="fb.copy"></button></div></div>
       </div>
       <div class="field"><label for="fContact" data-i18n="m.contact"></label><input id="fContact" maxlength="120"><div class="hint" data-i18n="m.contactHint"></div></div>
       <p class="form-msg" id="fMsg" role="status"></p>
@@ -1138,6 +1171,19 @@ var I18N = {
     "add.newT": "➕ Add a place", "add.newP": "Farms, home kitchens, shops, guides: anything visitors need.",
     "add.fixT": "✏️ Fix a detail", "add.fixP": "Wrong number? Closed? New hours? Tell us.",
     "add.revT": "⭐ Review a place", "add.revP": "Share a tip that helps the next visitor.",
+    "add.fbT": "💬 Tried Ask Liwa?", "add.fbP": "Tell us what worked and what didn't. It takes 2 minutes.", "foot.fb": "💬 Tester feedback",
+    "fb.title": "Tester feedback", "fb.intro": "Thank you for trying Ask Liwa. Please tell us honestly what you think. It helps us improve it for visitors and local businesses.",
+    "fb.name": "Your name (first name is enough) *", "fb.role": "Who are you?", "fb.r.visitor": "Visitor to Liwa or the festival", "fb.r.camper": "Camper or off-roader",
+    "fb.r.business": "Local business owner", "fb.r.resident": "I live in Al Dhafra", "fb.r.other": "Other",
+    "fb.rel": "How are you connected to visiting Liwa? *", "fb.relPh": "e.g. I camp at Moreeb every winter · I sell dates in Mezaira'a",
+    "fb.tried": "What did you try?", "fb.t.ask": "Asked questions in the chat", "fb.t.arabic": "Used it in Arabic", "fb.t.call": "Call, WhatsApp or directions",
+    "fb.t.board": "The Opportunity Board", "fb.t.offer": "Added a place or \"I can offer this\"", "fb.t.poster": "Scanned a QR poster",
+    "fb.ease": "How easy was it?", "fb.easeHint": "1 = very hard · 5 = very easy", "fb.use": "Would you use Ask Liwa on your next trip?",
+    "fb.yes": "Yes", "fb.maybe": "Maybe", "fb.no": "No", "fb.good": "What worked well?", "fb.change": "What was confusing, or what should we change?",
+    "fb.publish": "You may share this feedback, with my first name, in the Ask Liwa project and with the hackathon judges.",
+    "fb.need": "Please write your name and how you're connected to visiting Liwa.", "fb.ok": "Thank you! 🙏 Your feedback is saved.",
+    "fb.offline": "Ask Liwa isn't connected to its sheet here, so nothing was saved. Please send your feedback to the team on WhatsApp, or copy it:",
+    "fb.failed": "Couldn't save it right now. Please send your feedback on WhatsApp, or copy it:", "fb.wa": "Send on WhatsApp", "fb.copy": "Copy", "fb.copied": "Copied!",
     "biz.t": "Own a business in Al Dhafra?",
     "biz.p": "Get listed for free and let visitors find you. Farms, cafés, shops, home businesses: if you serve visitors, we want you on Ask Liwa.",
     "biz.btn": "📲 List my business", "biz.wa": "💬 Or WhatsApp us",
@@ -1227,6 +1273,19 @@ var I18N = {
     "add.newT": "➕ أضف مكان", "add.newP": "مزارع، مطابخ منزلية، محلات، مرشدين: أي شي يحتاجه الزوار.",
     "add.fixT": "✏️ صحّح معلومة", "add.fixP": "رقم غلط؟ مسكّر؟ أوقات جديدة؟ قول لنا.",
     "add.revT": "⭐ قيّم مكان", "add.revP": "شارك نصيحة تفيد الزائر الجاي.",
+    "add.fbT": "💬 جرّبت اسأل ليوا؟", "add.fbP": "قل لنا شو نفع وشو ما نفع. ياخذ دقيقتين.", "foot.fb": "💬 رأي المختبِر",
+    "fb.title": "رأي المختبِر", "fb.intro": "شكراً لأنك جرّبت اسأل ليوا. قل لنا رأيك بصراحة، يساعدنا نطوّره للزوار وللمشاريع المحلية.",
+    "fb.name": "اسمك (الاسم الأول يكفي) *", "fb.role": "من أنت؟", "fb.r.visitor": "زائر لليوا أو للمهرجان", "fb.r.camper": "مخيّم أو من هواة الطعوس",
+    "fb.r.business": "صاحب مشروع محلي", "fb.r.resident": "ساكن في الظفرة", "fb.r.other": "غير ذلك",
+    "fb.rel": "شو علاقتك بزيارة ليوا؟ *", "fb.relPh": "مثال: أخيّم في مورب كل شتاء · أبيع تمر في مزيرعة",
+    "fb.tried": "شو جرّبت؟", "fb.t.ask": "سألت أسئلة في المحادثة", "fb.t.arabic": "استخدمته بالعربي", "fb.t.call": "الاتصال أو الواتساب أو الاتجاهات",
+    "fb.t.board": "لوحة الفرص", "fb.t.offer": "أضفت مكان أو «أقدر أوفّرها»", "fb.t.poster": "مسحت ملصق QR",
+    "fb.ease": "كم كان سهل؟", "fb.easeHint": "١ = صعب جداً · ٥ = سهل جداً", "fb.use": "بتستخدم اسأل ليوا في رحلتك الجاية؟",
+    "fb.yes": "نعم", "fb.maybe": "يمكن", "fb.no": "لا", "fb.good": "شو اللي عجبك؟", "fb.change": "شو اللي كان محيّر، أو شو نغيّر؟",
+    "fb.publish": "أوافق على مشاركة رأيي مع اسمي الأول في مشروع اسأل ليوا ومع لجنة التحكيم.",
+    "fb.need": "اكتب اسمك وعلاقتك بزيارة ليوا لو سمحت.", "fb.ok": "شكراً لك! 🙏 تم حفظ رأيك.",
+    "fb.offline": "اسأل ليوا مو مربوط بجدوله هنا، فما تم حفظ شي. أرسل رأيك للفريق على واتساب، أو انسخه:",
+    "fb.failed": "ما قدرنا نحفظه الحين. أرسل رأيك على واتساب، أو انسخه:", "fb.wa": "أرسل على واتساب", "fb.copy": "انسخ", "fb.copied": "تم النسخ!",
     "biz.t": "عندك مشروع في الظفرة؟",
     "biz.p": "سجّل مجاناً وخل الزوار يوصلون لك. مزارع، مقاهي، محلات، مشاريع منزلية: إذا تخدم الزوار، مكانك في اسأل ليوا.",
     "biz.btn": "📲 سجّل مشروعي", "biz.wa": "💬 أو راسلنا واتساب",
@@ -1331,7 +1390,7 @@ if (from) sessionSet("al_from", from);
 var state = {
   lang: store.get("al_lang") || ((navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en"),
   sid: store.get("al_sid") || randomId(),
-  history: [], loc: null, chatted: false,
+  history: [], loc: null, chatted: false, rating: 0, ease: 0, use: "",
   directory: SNAPSHOT.directory, events: SNAPSHOT.events, board: null, stats: null,
   backend: { status: LIVE ? "connecting" : "demo", version: "", error: "", lastMs: 0 },
   queue: Promise.resolve(), modalKind: "new_place", modalOpenedAt: 0, rating: 0, sending: false
@@ -1416,6 +1475,7 @@ function applyLang() {
   lb.textContent = t("nav.lang");
   lb.setAttribute("lang", state.lang === "ar" ? "en" : "ar");
   lb.setAttribute("aria-label", t("nav.langAria"));
+  var ml = $("#mLang"); ml.textContent = t("nav.lang"); ml.setAttribute("lang", lb.getAttribute("lang")); ml.setAttribute("aria-label", t("nav.langAria"));
   $("#q").placeholder = t("chat.ph");
   $("#send").setAttribute("aria-label", t("chat.send"));
   var w = $("#welcome");
@@ -1650,7 +1710,23 @@ function renderModalText() {
   fillSelect($("#fType"), TYPES.map(function (x) { return [x, ar ? (TYPE_AR[x] || x) : x]; }), true);
   fillSelect($("#fArea"), AREAS.map(function (x) { return [x[0], ar ? x[1] : x[0]]; }), true);
   var k = state.modalKind;
-  $("#mTitle").textContent = t(k === "review" ? "m.revT" : k === "correction" ? "m.fixT" : "m.newT");
+  $("#mTitle").textContent = t(k === "tester" ? "fb.title" : k === "review" ? "m.revT" : k === "correction" ? "m.fixT" : "m.newT");
+  fillSelect($("#tRole"), [["", "—"]].concat(TESTER_ROLES.map(function (r) { return [r, t("fb.r." + r)]; })), true);
+  $("#tRel").placeholder = t("fb.relPh");
+  var tried = $("#tTried"), had = $all("input:checked", tried).map(function (x) { return x.value; });
+  tried.textContent = "";
+  TESTER_TRIED.forEach(function (key) {
+    var cb = el("input", { type: "checkbox", value: key }); cb.checked = had.indexOf(key) >= 0;
+    tried.appendChild(el("label", null, [cb, el("span", { text: t("fb.t." + key) })]));
+  });
+  var ease = $("#tEase"); ease.textContent = "";
+  [1, 2, 3, 4, 5].forEach(function (n) {
+    ease.appendChild(el("button", { type: "button", "class": n <= state.ease ? "on" : "", "aria-label": n + " / 5", "aria-pressed": n === state.ease ? "true" : "false", text: "★", onclick: function () { state.ease = n; renderModalText(); } }));
+  });
+  var use = $("#tUse"); use.textContent = "";
+  ["yes", "maybe", "no"].forEach(function (v) {
+    use.appendChild(el("button", { type: "button", "data-v": v, "aria-pressed": state.use === v ? "true" : "false", text: t("fb." + v), onclick: function () { state.use = v; renderModalText(); } }));
+  });
   $("#fDescLabel").textContent = t(k === "correction" ? "m.wrong" : "m.desc");
   $("#fDesc").placeholder = t(k === "correction" ? "m.wrongPh" : "m.descPh");
   $("#fPhoneLabel").textContent = t(k === "correction" ? "m.newPhone" : "m.phone");
@@ -1667,7 +1743,7 @@ function renderModalText() {
     })(i);
   }
   $all("#modalBg [role=tab]").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-kind") === k ? "true" : "false"); });
-  $all("#mForm [data-for]").forEach(function (box) { box.hidden = box.getAttribute("data-for").split(" ").indexOf(k) < 0; });
+  $all("#modalBg [data-for]").forEach(function (box) { box.hidden = box.getAttribute("data-for").split(" ").indexOf(k) < 0; });
 }
 function setKind(k) { state.modalKind = k; setMsg("", ""); renderModalText(); }
 function setMsg(text, cls) { var m = $("#fMsg"); m.textContent = text; m.className = "form-msg" + (cls ? " " + cls : ""); }
@@ -1676,7 +1752,10 @@ function openModal(kind, pre) {
   lastFocus = document.activeElement;
   form.reset();
   state.rating = 0;
+  state.ease = 0;
+  state.use = "";
   state.sending = false;
+  $("#tShare").hidden = true;
   $("#mSend").hidden = false;
   $("#mSend").disabled = false;
   $("#mCancel").textContent = t("m.cancel");
@@ -1688,12 +1767,13 @@ function openModal(kind, pre) {
   state.modalOpenedAt = Date.now();
   setTimeout(function () {
     if (modalBg.contains(document.activeElement)) return; /* the visitor already picked a field: don't move them */
-    var first = kind === "new_place" ? $("#fName") : (pre.place ? (kind === "review" ? $("#fStars button") : $("#fDesc")) : $("#fPlace"));
+    var first = kind === "tester" ? $("#tName") : kind === "new_place" ? $("#fName") : (pre.place ? (kind === "review" ? $("#fStars button") : $("#fDesc")) : $("#fPlace"));
     if (first) first.focus();
   }, 30);
 }
 function closeModal() {
   modalBg.classList.remove("open");
+  if (location.hash === "#feedback") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
   if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
 }
 function val(id) { return String($(id).value || "").trim(); }
@@ -1703,7 +1783,15 @@ function submitModal(ev) {
   var k = state.modalKind;
   var body = { action: "submit", kind: k, sid: state.sid, lang: state.lang, hp: form.querySelector(".hp").value,
     elapsed: Date.now() - state.modalOpenedAt, contact: val("#fContact"), from: from };
-  if (k === "new_place") {
+  if (k === "tester") {
+    body.action = "tester";
+    body.name = val("#tName"); body.role = $("#tRole").value; body.relation = val("#tRel");
+    body.tried = $all("#tTried input:checked").map(function (x) { return x.value; });
+    body.ease = state.ease || ""; body.would_use = state.use || ""; body.good = val("#tGood"); body.change = val("#tChange");
+    body.publish_ok = $("#tPublish").checked;
+    if (body.name.length < 2 || body.relation.length < 3) { setMsg(t("fb.need"), "err"); return; }
+    if (!LIVE) { testerShare("fb.offline", body); return; }
+  } else if (k === "new_place") {
     body.name = val("#fName"); body.type = val("#fType"); body.area = val("#fArea"); body.description = val("#fDesc");
     body.phone = val("#fPhone"); body.whatsapp = val("#fWa"); body.maps = val("#fMaps"); body.hours = val("#fHours");
     body.is_owner = $("#fOwner").checked;
@@ -1733,15 +1821,33 @@ function submitModal(ev) {
   apiPost(body, 25000).then(function (r) {
     state.sending = false;
     $("#mSend").disabled = false;
-    if (r && r.ok) { done(t("m.ok")); return; }
+    if (r && r.ok) { done(t(k === "tester" ? "fb.ok" : "m.ok")); return; }
     var code = r && r.error;
     setMsg(code === "too_many" || code === "busy" ? t("m.err.too_many") :
       /_required$/.test(code || "") ? t("m.err.required") : code === "unknown_place" ? t("m.err.place") : t("m.err.generic"), "err");
   }).catch(function () {
     state.sending = false;
     $("#mSend").disabled = false;
-    setMsg(t("m.err.net"), "err");
+    if (k === "tester") testerShare("fb.failed", body); else setMsg(t("m.err.net"), "err");
   });
+}
+/* tester feedback without the backend: ready-made text to send on WhatsApp or copy */
+var TESTER_ROLES = ["visitor", "camper", "business", "resident", "other"], TESTER_TRIED = ["ask", "arabic", "call", "board", "offer", "poster"];
+function testerText(b) {
+  var when = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dubai", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  return ["Ask Liwa tester feedback", "Name: " + b.name, "Who: " + (b.role ? t("fb.r." + b.role) : "-"), "Connection to the problem: " + b.relation,
+    "Tried: " + (b.tried.map(function (x) { return t("fb.t." + x); }).join(", ") || "-"), "Ease: " + (b.ease ? b.ease + "/5" : "-"),
+    "Would use it: " + (b.would_use ? t("fb." + b.would_use) : "-"), "Worked well: " + (b.good || "-"), "Change: " + (b.change || "-"),
+    "OK to share with first name: " + (b.publish_ok ? "yes" : "no"), "Date: " + when + " (UAE)"].join("\n");
+}
+function testerShare(msgKey, b) {
+  var txt = testerText(b), num = String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
+  $("#tText").value = txt;
+  $("#tWa").href = "https://wa.me/" + (num.length >= 8 && num.length <= 15 ? num : "") + "?text=" + encodeURIComponent(txt);
+  $("#tShare").hidden = false;
+  setMsg(t(msgKey), "");
+  if (msgKey === "fb.offline") { $("#mSend").hidden = true; $("#mCancel").textContent = t("m.close"); }
+  try { $("#tShare").scrollIntoView({ block: "nearest" }); } catch (e) {}
 }
 
 /* ---------- misc ---------- */
@@ -1812,6 +1918,7 @@ input.addEventListener("keydown", function (e) {
   if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); send(); }
 });
 $("#langBtn").addEventListener("click", function () { state.lang = state.lang === "ar" ? "en" : "ar"; applyLang(); });
+$("#mLang").addEventListener("click", function () { state.lang = state.lang === "ar" ? "en" : "ar"; applyLang(); });
 $("#shareBtn").addEventListener("click", share);
 $all(".cat").forEach(function (c) {
   c.addEventListener("click", function () {
@@ -1826,6 +1933,12 @@ $all("[data-open]").forEach(function (b) {
 $all("#modalBg [role=tab]").forEach(function (b) { b.addEventListener("click", function () { setKind(b.getAttribute("data-kind")); }); });
 $all('a[href="#ask"]').forEach(function (a) { a.addEventListener("click", function () { setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 450); }); });
 form.addEventListener("submit", submitModal);
+$("#tCopy").addEventListener("click", function () {
+  var ta = $("#tText"), manual = function () { ta.focus(); ta.select(); };
+  try { navigator.clipboard.writeText(ta.value).then(function () { toast(t("fb.copied")); }, manual); } catch (e) { manual(); }
+});
+function feedbackFromAddress() { if (location.hash === "#feedback" && !modalBg.classList.contains("open")) openModal("tester"); }
+window.addEventListener("hashchange", feedbackFromAddress);
 $("#mCancel").addEventListener("click", closeModal);
 modalBg.addEventListener("click", function (e) { if (e.target === modalBg) closeModal(); });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modalBg.classList.contains("open")) closeModal(); });
@@ -1838,6 +1951,7 @@ if (wa.length >= 8 && wa.length <= 15) {
 applyLang();
 bootstrap();
 updateDebug();
+feedbackFromAddress();
 })();
 </script>
 </body>

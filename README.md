@@ -1,4 +1,6 @@
-# Ask Liwa 🏜️💬 · اسأل ليوا
+<p align="center"><img src="assets/logo.png" alt="Ask Liwa logo" width="170"></p>
+
+# Ask Liwa · اسأل ليوا
 
 **Every visitor question is a business waiting to happen.**
 
@@ -101,6 +103,7 @@ See [EXISTING_SOLUTIONS.md](EXISTING_SOLUTIONS.md) for the full comparison. In s
 
 ```
 index.html            The website (GitHub Pages serves the repo root)
+assets/               Logo, icons (logo-original.jpg is the untouched file)
 poster.html           Printable QR poster with per-shop visitor tracking
 og-image.png          Link-preview image
 src/
@@ -112,7 +115,7 @@ proof/                Anonymised usage data, screenshots, recordings, feedback
 partnership/          Remote partnership kit: scripts, letter templates, tracker
 tests/                Backend tests, browser tests, local mock of Google's servers
 tools/build.js        Copies shared.js + data into the website and backend
-EXISTING_SOLUTIONS.md · AI_TOOLS.md · SUSTAINABILITY.md · PILOT_PLAN.md · SETUP.md
+EXISTING_SOLUTIONS.md · AI_TOOLS.md · SUSTAINABILITY.md · PILOT_PLAN.md · MILESTONE_3.md · SETUP.md
 ```
 
 ## Tech stack
@@ -122,6 +125,17 @@ EXISTING_SOLUTIONS.md · AI_TOOLS.md · SUSTAINABILITY.md · PILOT_PLAN.md · SE
 - Google Gemini API (free tier), with a chain of models and keyword-search fallback. Any OpenAI-compatible API can be used instead.
 - API keys are stored in Apps Script's private Script Properties, never in this repository.
 - Tested with Node's built-in test runner and Playwright (demo, live and failure modes; English and Arabic; desktop and mobile).
+
+## Milestone 3: tested with real people
+
+The working core (ask in Arabic or English → real local places with one tap to call, WhatsApp or get directions → unanswered needs on the Opportunity Board) was tried by these people. How we ran the sessions: [MILESTONE_3.md](MILESTONE_3.md). Their own words are in [`proof/feedback/`](proof/feedback/).
+
+| Tester (first name) | Who they are | How they relate to the problem | What they tried | Date | Recording |
+|---|---|---|---|---|---|
+| *[fill in after the session]* | | | | | |
+| *[fill in after the session]* | | | | | |
+
+What we changed after testing: *[fill in]*
 
 ## Team
 
