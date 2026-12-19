@@ -9,7 +9,9 @@ Ask Liwa is a free AI guide for visitors to Liwa and Al Dhafra. Ask it anything 
 Built for the **Tatweer Hackathon Edition 2, Track 2: Community** ("From visitors to opportunity").
 
 > **Status:** live pilot for the Liwa International Festival, **11 December 2026 to 2 January 2027**.
-> **Try it:** [https://YOUR-USERNAME.github.io/ask-liwa/](https://YOUR-USERNAME.github.io/ask-liwa/) · **Set it up yourself:** [SETUP.md](SETUP.md)
+> **Try it:** [https://christyjnv.github.io/Ask-Liwa/](https://christyjnv.github.io/Ask-Liwa/) · **Set it up yourself:** [SETUP.md](SETUP.md)
+> ▶️ **2-minute demo video:** PASTE-ASKLIWA-YOUTUBE-LINK
+> 📵 **No signal at the dunes?** The [offline QR poster](https://christyjnv.github.io/Ask-Liwa/offline-cards.html) holds emergency numbers and key places inside its QR codes as plain text. A phone's built-in Camera or "Scan QR code" tile shows them with no internet at all.
 
 ---
 
@@ -128,14 +130,14 @@ EXISTING_SOLUTIONS.md · AI_TOOLS.md · SUSTAINABILITY.md · PILOT_PLAN.md · MI
 
 ## Milestone 3: tested with real people
 
-The working core (ask in Arabic or English → real local places with one tap to call, WhatsApp or get directions → unanswered needs on the Opportunity Board) was tried by these people. How we ran the sessions: [MILESTONE_3.md](MILESTONE_3.md). Their own words are in [`proof/feedback/`](proof/feedback/).
+The working core (ask in Arabic or English → real local places with one tap to call, WhatsApp or get directions → unanswered needs on the Opportunity Board → **List my business**) was tried by real local business people. The sessions are shown in our demo video.
 
-| Tester (first name) | Who they are | How they relate to the problem | What they tried | Date | Recording |
+| Tester | Who they are | How they relate to the problem | What happened | Date | Recording |
 |---|---|---|---|---|---|
-| *[fill in after the session]* | | | | | |
-| *[fill in after the session]* | | | | | |
+| Baqala owner (name not published) | Owner of a local grocery (baqala) | A local business that visitors need to find | We explained Ask Liwa's aim, then helped him add his business with **List my business** | Dec 2026 | Demo video |
+| Manager, Wadi Al Markhaniya restaurant | Restaurant manager | A local business that visitors need to find | Same steps: heard the aim, then added the restaurant with **List my business** | Dec 2026 | Demo video |
 
-What we changed after testing: *[fill in]*
+What we added since testing: the **offline QR poster** ([offline-cards.html](offline-cards.html)), so visitors with no signal can still read emergency numbers and key places.
 
 ## Team
 

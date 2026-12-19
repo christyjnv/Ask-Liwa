@@ -1,0 +1,38 @@
+[
+ {
+  "id": "sos",
+  "text": "EMERGENCY / طوارئ\nPolice 999 · Ambulance 998 · Fire 997\nLiwa Hospital 24h: +971 2 882 2571\nMadinat Zayed Hospital: +971 2 884 4444\nAsk Liwa · Dec 2026",
+  "bytes": 158,
+  "modules": 53
+ },
+ {
+  "id": "dates",
+  "text": "FRESH DATES / تمور\nLiwa Dates, farm next to the new police station, Liwa\n8am-11pm: +971 54 506 1225\nAlso in Madinat Zayed\nAsk Liwa · Dec 2026",
+  "bytes": 146,
+  "modules": 49
+ },
+ {
+  "id": "food",
+  "text": "FOOD / مطاعم\nLiwa Hotel restaurant: +971 2 894 8000\nAl Maha Cafe: +971 56 543 4233\nKFC Liwa: 600 52 2252\nAsk Liwa · Dec 2026",
+  "bytes": 130,
+  "modules": 49
+ },
+ {
+  "id": "fuel",
+  "text": "FUEL / وقود\nADNOC Mezaira'a, 24h, road to Madinat Zayed\nCo-op next door: food, water\nADNOC Hameem, east side\nAsk Liwa · Dec 2026",
+  "bytes": 133,
+  "modules": 49
+ },
+ {
+  "id": "stay",
+  "text": "HOTELS / فنادق\nLiwa Hotel, Mezaira'a: +971 2 894 8000\nWestern Hotel Liwa: +971 2 894 4777\nAsk Liwa · Dec 2026",
+  "bytes": 115,
+  "modules": 45
+ },
+ {
+  "id": "fest",
+  "text": "LIWA FESTIVAL / مهرجان ليوا\nLiwa Village, Tal Moreeb\n4pm-12am, 11 Dec-2 Jan\nCamping: festival's official app\nAsk Liwa · Dec 2026",
+  "bytes": 139,
+  "modules": 49
+ }
+]
